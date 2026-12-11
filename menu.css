@@ -1,0 +1,315 @@
+/* Grow a Garden 2D v8 — interface compacta, canteiro em destaque */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 540px);
+  width: min(100% - 24px, 1680px);
+  max-width: 1680px;
+  gap: 16px;
+  align-items: start;
+  justify-content: stretch;
+  margin: 10px auto;
+  padding: 0 4px;
+}
+
+.farm-wrap {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  flex: initial;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  flex: initial;
+}
+
+/* 14 abas em quatro colunas: a navegação deixa de ocupar metade do painel. */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0 0 7px;
+}
+
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 4px;
+  border-radius: 7px;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 1px 3px #17331e1c;
+}
+
+.tabs button.on {
+  background: #fff;
+  color: #245234;
+  outline: 1px solid #8dbb79;
+  box-shadow: inset 0 -2px 0 #55a66b, 0 2px 5px #16371d1a;
+}
+
+/* Painel ocupa o espaço restante, com rolagem interna em vez de empurrar a fazenda. */
+.card {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 390px;
+  height: calc(100vh - 220px);
+  max-height: calc(100vh - 220px);
+  padding: 11px;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px #14280f20;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.card h3 {
+  margin: 10px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #dce8d8;
+  color: #28583a;
+  font-size: .94rem;
+  line-height: 1.2;
+}
+
+.card h3:first-child { margin-top: 1px; }
+.card h4 { margin: 10px 0 5px; font-size: .84rem; }
+.card p { margin: 6px 0; line-height: 1.35; font-size: .84rem; }
+.card .hint { font-size: .75rem; line-height: 1.35; }
+
+.item {
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin: 4px 0;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-size: .82rem;
+  line-height: 1.25;
+  box-shadow: 0 1px 3px #243b270d;
+}
+
+.item > span:first-child { min-width: 0; }
+.item small {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: .73rem;
+  line-height: 1.3;
+}
+.item .small,
+.item button {
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 5px 7px;
+  font-size: .72rem;
+  line-height: 1.1;
+}
+.item .btns { gap: 3px; }
+
+#tab-shop .rar { margin: 11px 0 3px; font-size: .82rem; }
+#tab-shop .upgrade-item { min-height: 56px; }
+#tab-shop .item { min-height: 44px; }
+#tab-shop .item small { font-size: .70rem; }
+#tab-shop .item .btns { flex-wrap: nowrap; }
+#tab-shop .item .btns button { min-width: 31px; padding: 4px 5px; }
+#tab-orders .order-item { min-height: 58px; }
+#tab-orders .order-info { min-width: 0; flex: 1 1 120px; }
+#tab-orders .order-buttons { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; flex: 0 0 auto; }
+#tab-orders .order-buttons button { white-space: nowrap; }
+#tab-rebirth .rebirth-check { min-height: 42px; }
+#tab-rebirth .rebirth-boosts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 7px; font-size: .78rem; }
+#tab-rebirth .rebirth-hero { gap: 8px; padding: 8px; margin: 6px 0; }
+#tab-rebirth .rebirth-emblem { font-size: 1.9rem; }
+#tab-rebirth .rebirth-button { margin-top: 6px; padding: 9px; font-size: .88rem; }
+#tab-biomes .item { min-height: 58px; }
+#tab-skills .item,
+#tab-pets .item,
+#tab-workshop .item,
+#tab-missions .item { min-height: 54px; }
+#tab-pets .item { gap: 6px; }
+#tab-market h3 { margin-top: 10px; }
+#tab-market p { line-height: 1.35; }
+#tab-book .bk { grid-template-columns: minmax(85px, 1.5fr) repeat(6, minmax(18px, 1fr)); gap: 2px; font-size: .68rem; }
+#tab-book .bk > * { min-width: 0; padding: 1px; }
+#tab-mp .row > button { min-height: 32px; padding: 6px 9px; }
+#tab-mp .status { padding: 5px 7px; border-radius: 7px; background: #f0f6ed; }
+#tab-mp .chat { min-height: 78px; max-height: 110px; }
+#tab-mp #mpExtra { margin-top: 6px; padding-top: 5px; }
+#tab-mp #mpExtra .item { min-height: 42px; }
+#tab-mp .hint { margin: 5px 0; }
+#tab-cfg .row { gap: 5px; margin: 5px 0; }
+#tab-cfg label { font-size: .82rem; }
+#tab-cfg #stats { font-size: .8rem; line-height: 1.45; }
+
+/* A barra de sementes e os comandos ficam mais leves sem reduzir o canteiro. */
+#seedBar { gap: 6px; }
+.seed { min-width: 76px; min-height: 48px; padding: 5px 7px; font-size: .73rem; }
+.seed b { font-size: 1.25rem; }
+.actions { gap: 6px; margin-top: 9px; }
+.actions button { min-height: 35px; padding: 7px 10px; font-size: .8rem; }
+
+@media (max-width: 900px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100% - 18px, 760px);
+    gap: 12px;
+  }
+  .farm-wrap, aside { width: 100%; max-width: 100%; }
+  .farm-wrap { order: 1; }
+  aside { order: 2; }
+  .card {
+    height: auto;
+    min-height: 300px;
+    max-height: min(68vh, 680px);
+  }
+}
+
+@media (max-width: 620px) {
+  main { width: calc(100% - 12px); margin: 7px auto; padding: 0; gap: 10px; }
+  header { padding: 9px 11px; }
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .tabs button { min-height: 32px; padding: 5px 3px; font-size: .72rem; }
+  .card { padding: 9px; min-height: 260px; max-height: 65vh; }
+  .item { padding: 6px 7px; gap: 6px; font-size: .78rem; }
+  .item small { font-size: .69rem; }
+  .item .small, .item button { min-height: 27px; padding: 4px 6px; font-size: .69rem; }
+  #tab-rebirth .rebirth-boosts { grid-template-columns: 1fr 1fr; }
+  #tab-shop .item .btns button { min-width: 27px; padding: 4px 3px; }
+  #tab-book .bk { grid-template-columns: minmax(75px, 1.4fr) repeat(6, minmax(15px, 1fr)); font-size: .62rem; }
+  .seed { min-width: 68px; }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  .card { height: calc(100vh - 190px); max-height: calc(100vh - 190px); min-height: 320px; }
+  .tabs { gap: 4px; margin-bottom: 5px; }
+  .tabs button { min-height: 30px; padding: 4px 3px; font-size: .72rem; }
+}
+
+@media (min-width: 901px) {
+  body.fullscreen-mode main { max-width: 1760px; grid-template-columns: minmax(0, 1fr) minmax(440px, 560px); }
+  body.fullscreen-mode aside { width: 100%; max-width: none; }
+  body.fullscreen-mode .card { height: calc(100vh - 205px); max-height: calc(100vh - 205px); }
+}
+
+/* v10: visual clean-up, without the removed quick-harvest/mole popups. */
+.hud[aria-hidden="true"], .nuisance-event, .mole-event, .quick-harvest-event { display:none!important; }
+#vendorModal .vendor-art{font-size:3rem;display:grid;place-items:center;width:88px;height:88px;margin:0 auto 10px;border-radius:24px;box-shadow:0 10px 30px #0002;}
+#vendorModal .vendor-art.good{background:radial-gradient(circle at 35% 25%,#fff7c2,#8bd6a2 55%,#3b8651);border:2px solid #287345;}
+#vendorModal .vendor-art.evil{background:radial-gradient(circle at 35% 25%,#ff8a8a,#7c101d 56%,#19080b);border:2px solid #3a050b;box-shadow:0 0 24px #a6002d88;animation:evilPulse 1.8s ease-in-out infinite;}
+@keyframes evilPulse{50%{filter:brightness(1.2);transform:translateY(-3px) scale(1.025);box-shadow:0 0 34px #df123f99;}}
+.pet-sprite{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:24px;transform-origin:center bottom;animation:petIdle 2.4s ease-in-out infinite;}
+.pet-sprite:nth-child(2n){animation-delay:-.7s}.pet-sprite:nth-child(3n){animation-delay:-1.3s}
+@keyframes petIdle{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+.item .crop-icon-wrap{vertical-align:middle;}
+
+/* v12 — menu drawer minimalista e painéis mais claros */
+.menu-drawer{margin:0 0 8px;position:relative;z-index:5}
+.menu-drawer>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:9px 13px;border-radius:12px;background:linear-gradient(135deg,#28583a,#3f8051);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 10px #17391d26;user-select:none}
+.menu-drawer>summary::-webkit-details-marker{display:none}
+.menu-drawer>summary::after{content:"⌄";font-size:1.15rem;transition:transform .18s ease}
+.menu-drawer[open]>summary::after{transform:rotate(180deg)}
+.menu-drawer .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 0;padding:11px;border:1px solid #c8ddc5;border-radius:12px;background:#f6fbf3;box-shadow:0 8px 22px #16371d1c}
+.menu-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;padding:7px;border-radius:9px;background:#eaf3e7}
+.menu-group-title{grid-column:1/-1;font-size:.72rem;font-weight:900;color:#426849;padding:0 2px 3px;border-bottom:1px solid #d2e3ce}
+.menu-group button{min-width:0;min-height:33px;padding:6px 5px;border:1px solid #d4e3d0;border-radius:8px;background:#fff;color:#28583a;font-size:.75rem;font-weight:750;line-height:1.12;white-space:normal;box-shadow:0 1px 3px #1c3b1c10}
+.menu-group button:hover{background:#f0faed;border-color:#8fbb8a}
+.menu-group button.on{background:#d9efd6;border-color:#6ea778;color:#194d2d;box-shadow:inset 0 -2px 0 #6aa878}
+.card{border-radius:12px;border:1px solid #d7e6d1;background:#fffffff2}
+.farm-hint{margin-top:7px!important}
+.hud[aria-hidden="true"]{display:none!important}
+.crop-icon{display:inline-block;object-fit:contain;vertical-align:middle;width:28px;height:28px;max-width:2.2em;max-height:2.2em;filter:drop-shadow(0 1px 1px #0002)}
+.crop-emoji{display:inline-grid;place-items:center;vertical-align:middle;font-size:1.2rem}
+#tab-shop .crop-icon,#tab-bag .crop-icon{vertical-align:middle}
+#tab-shop .item>span:first-child,#tab-bag .item>span:first-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#tab-orders .crop-icon{vertical-align:middle}
+.modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#101b14a8;backdrop-filter:blur(5px)}
+.modal.hidden{display:none!important}
+.modal-panel{position:relative;width:min(100%,460px);max-height:min(82vh,680px);overflow:auto;padding:20px;border:1px solid #d9e8d3;border-radius:18px;background:linear-gradient(180deg,#fff,#f5fbf2);box-shadow:0 20px 70px #0005;text-align:center}
+.modal-close{position:absolute;right:10px;top:10px;width:32px;height:32px;padding:0;border-radius:50%;background:#e8f0e4;color:#314b35;font-weight:900}
+#vendorBody h2{margin:4px 0 9px;font-size:1.2rem}
+#vendorBody p{max-width:42ch;margin:7px auto 13px}
+#vendorBody .item{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+#nextTimerPill{font-size:.78rem;padding:5px 9px;white-space:nowrap}
+@media(max-width:620px){
+  .menu-drawer .tabs{grid-template-columns:1fr;gap:7px;padding:8px}
+  .menu-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-group button{font-size:.74rem;min-height:32px}
+  .modal-panel{padding:16px 12px}
+}
+
+/* V13: abas de raridade preservadas e itens ordenados dentro de cada categoria */
+.shop-rarity-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.shop-rarity-tabs button{border:1px solid color-mix(in srgb,var(--rc,#888) 55%,transparent);border-radius:999px;padding:6px 10px;font-size:.78rem;background:color-mix(in srgb,var(--rc,#888) 12%,var(--panel,#fff));}
+.shop-rarity-tabs button.on{background:var(--rc,#397b4c);color:#fff;border-color:var(--rc,#397b4c);font-weight:800}
+.harvest-all-button{font-weight:800!important}
+
+/* V13.1: menu/painel com layout estável enquanto o canteiro atualiza */
+.card{contain:layout paint;scrollbar-gutter:stable both-edges}
+.menu-drawer,.menu-drawer nav,.menu-drawer .menu-group{transform:none!important;animation:none!important}
+
+/* v13.1 — estados claros das encomendas e animação de pets em ação */
+.order-status{display:inline-flex;align-items:center;max-width:210px;font-size:.72rem;line-height:1.25;color:#42624a;text-align:center;padding:4px 6px;border-radius:8px;background:#eef8ef}
+.order-status.blocked{color:#7b4b1a;background:#fff3df}
+.order-status.ready{color:#176b35;background:#e4f6e8}
+.pet-action-flight{position:absolute;z-index:8;display:grid;place-items:center;width:30px;height:30px;font-size:24px;pointer-events:none;filter:drop-shadow(0 3px 4px #0008);will-change:transform,opacity}
+.pet-action-harvest{filter:drop-shadow(0 0 7px #ffe17a)}
+.pet-action-seed{filter:drop-shadow(0 0 7px #7bff9b)}
+.pet-action-grow{filter:drop-shadow(0 0 7px #7bdfff)}
+.pet-action-mutation{filter:drop-shadow(0 0 9px #e7a6ff)}
+
+
+/* v13.1: atualizações de plantio não recriam a barra nem deslocam o painel. */
+#seedBar { min-height: 56px; max-height: 118px; overflow-y: auto; align-content: flex-start; scrollbar-gutter: stable; contain: layout paint; }
+#seedBar .seed { flex: 0 0 auto; }
+
+
+
+
+/* v13.5 — controles da trilha sonora */
+.music-controls{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;margin:7px 0 10px 22px;padding:9px 10px;border:1px solid #d4e3d0;border-radius:9px;background:#f4f9f1;color:#31523a}
+.music-controls label{font-size:.8rem;font-weight:750}
+.music-controls input[type=range]{grid-column:1/-1;width:100%;accent-color:#3f8051;cursor:pointer}
+.music-controls small{grid-column:1/-1;font-size:.7rem;line-height:1.35;color:#627366}
+#bgMusic{display:none}
+@media(max-width:520px){.music-controls{margin-left:6px;padding:8px}}
+
+
+/* v14.0 — conteúdo de pets, habilidades e progressão */
+#tab-pets .pet-rarity-group,#tab-skills .skill-tree-group{background:#f5fbf3;border:1px solid #d6e8d0;border-radius:12px;padding:9px;margin:8px 0;}
+#tab-pets .pet-card{display:flex;align-items:center;gap:10px;}
+#tab-pets .pet-emoji{font-size:1.8rem;min-width:42px;text-align:center;}
+#tab-skills .skill-item{align-items:center;min-height:66px;}
+
+/* Catálogo de pets e probabilidades dos ovos: conteúdo compacto e legível. */
+.pet-egg-info{min-width:0;flex:1;}
+.egg-probabilities{margin-top:6px;font-size:.82rem;color:var(--muted,#777);}
+.egg-probabilities summary,.pet-catalog-group summary{cursor:pointer;font-weight:700;user-select:none;padding:5px 0;}
+.egg-odds-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;padding:6px 8px;background:rgba(127,127,127,.08);border-radius:8px;}
+.egg-odds-row{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;}
+.pet-catalog-group{border:1px solid var(--line,rgba(127,127,127,.2));border-radius:10px;padding:7px 10px;margin:7px 0;background:rgba(127,127,127,.045);}
+.pet-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:8px;}
+.pet-catalog-card{display:grid;grid-template-columns:34px 1fr;align-items:center;column-gap:8px;padding:8px;border-radius:9px;background:rgba(127,127,127,.09);min-width:0;}
+.pet-catalog-card .pet-catalog-emoji{grid-row:span 3;font-size:25px;text-align:center;}
+.pet-catalog-card b,.pet-catalog-card small{overflow-wrap:anywhere;}
+.pet-catalog-card small{opacity:.78;font-size:.75rem;}
+.collection-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px;}
+.collection-summary>div{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line,rgba(127,127,127,.2));border-radius:9px;padding:9px;background:rgba(127,127,127,.06);}
+
+/* Menu dinâmico e barra de acesso rápido */
+.quick-nav-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:5px}
+.quick-nav-bar button{min-height:34px;padding:5px 3px;font-size:.71rem;font-weight:800;border-radius:10px;transition:transform .14s ease,background .18s ease,box-shadow .18s ease}
+.quick-nav-bar button.on{background:#2d6a43;color:#fff;box-shadow:0 3px 8px #173b2333;transform:translateY(-1px)}
+.card>.tab{animation:tabFadeIn .18s ease-out}
+@keyframes tabFadeIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}

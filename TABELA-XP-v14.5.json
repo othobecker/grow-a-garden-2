@@ -1,0 +1,842 @@
+[
+  {
+    "name": "Cenoura",
+    "grow": 6,
+    "plant": 1,
+    "harvest": 3,
+    "total": 4,
+    "rate": 0.667
+  },
+  {
+    "name": "Batata",
+    "grow": 8,
+    "plant": 2,
+    "harvest": 5,
+    "total": 7,
+    "rate": 0.875
+  },
+  {
+    "name": "Alface",
+    "grow": 11,
+    "plant": 6,
+    "harvest": 16,
+    "total": 22,
+    "rate": 2
+  },
+  {
+    "name": "Tomate",
+    "grow": 15,
+    "plant": 8,
+    "harvest": 22,
+    "total": 30,
+    "rate": 2
+  },
+  {
+    "name": "Pepino",
+    "grow": 21,
+    "plant": 11,
+    "harvest": 31,
+    "total": 42,
+    "rate": 2
+  },
+  {
+    "name": "Morango",
+    "grow": 27,
+    "plant": 14,
+    "harvest": 40,
+    "total": 54,
+    "rate": 2
+  },
+  {
+    "name": "Uva",
+    "grow": 33,
+    "plant": 17,
+    "harvest": 49,
+    "total": 66,
+    "rate": 2
+  },
+  {
+    "name": "Berinjela",
+    "grow": 40,
+    "plant": 20,
+    "harvest": 60,
+    "total": 80,
+    "rate": 2
+  },
+  {
+    "name": "Milho",
+    "grow": 48,
+    "plant": 24,
+    "harvest": 72,
+    "total": 96,
+    "rate": 2
+  },
+  {
+    "name": "Pimentão",
+    "grow": 55,
+    "plant": 28,
+    "harvest": 82,
+    "total": 110,
+    "rate": 2
+  },
+  {
+    "name": "Abóbora",
+    "grow": 64,
+    "plant": 32,
+    "harvest": 96,
+    "total": 128,
+    "rate": 2
+  },
+  {
+    "name": "Cebola",
+    "grow": 72,
+    "plant": 36,
+    "harvest": 108,
+    "total": 144,
+    "rate": 2
+  },
+  {
+    "name": "Limão",
+    "grow": 81,
+    "plant": 41,
+    "harvest": 121,
+    "total": 162,
+    "rate": 2
+  },
+  {
+    "name": "Laranja",
+    "grow": 90,
+    "plant": 45,
+    "harvest": 135,
+    "total": 180,
+    "rate": 2
+  },
+  {
+    "name": "Melancia",
+    "grow": 99,
+    "plant": 50,
+    "harvest": 148,
+    "total": 198,
+    "rate": 2
+  },
+  {
+    "name": "Bergamota",
+    "grow": 109,
+    "plant": 55,
+    "harvest": 163,
+    "total": 218,
+    "rate": 2
+  },
+  {
+    "name": "Maçã",
+    "grow": 119,
+    "plant": 60,
+    "harvest": 178,
+    "total": 238,
+    "rate": 2
+  },
+  {
+    "name": "Pera",
+    "grow": 129,
+    "plant": 65,
+    "harvest": 193,
+    "total": 258,
+    "rate": 2
+  },
+  {
+    "name": "Abacaxi",
+    "grow": 139,
+    "plant": 70,
+    "harvest": 208,
+    "total": 278,
+    "rate": 2
+  },
+  {
+    "name": "Kiwi",
+    "grow": 150,
+    "plant": 75,
+    "harvest": 225,
+    "total": 300,
+    "rate": 2
+  },
+  {
+    "name": "Banana",
+    "grow": 160,
+    "plant": 80,
+    "harvest": 240,
+    "total": 320,
+    "rate": 2
+  },
+  {
+    "name": "Amora",
+    "grow": 171,
+    "plant": 86,
+    "harvest": 256,
+    "total": 342,
+    "rate": 2
+  },
+  {
+    "name": "Coco",
+    "grow": 182,
+    "plant": 91,
+    "harvest": 273,
+    "total": 364,
+    "rate": 2
+  },
+  {
+    "name": "Cereja",
+    "grow": 194,
+    "plant": 97,
+    "harvest": 291,
+    "total": 388,
+    "rate": 2
+  },
+  {
+    "name": "Pêssego",
+    "grow": 205,
+    "plant": 103,
+    "harvest": 307,
+    "total": 410,
+    "rate": 2
+  },
+  {
+    "name": "Framboesa",
+    "grow": 217,
+    "plant": 109,
+    "harvest": 325,
+    "total": 434,
+    "rate": 2
+  },
+  {
+    "name": "Brócolis",
+    "grow": 229,
+    "plant": 115,
+    "harvest": 343,
+    "total": 458,
+    "rate": 2
+  },
+  {
+    "name": "Mamão",
+    "grow": 241,
+    "plant": 121,
+    "harvest": 361,
+    "total": 482,
+    "rate": 2
+  },
+  {
+    "name": "Mirtilo",
+    "grow": 253,
+    "plant": 127,
+    "harvest": 379,
+    "total": 506,
+    "rate": 2
+  },
+  {
+    "name": "Abacate",
+    "grow": 265,
+    "plant": 133,
+    "harvest": 397,
+    "total": 530,
+    "rate": 2
+  },
+  {
+    "name": "Manga",
+    "grow": 278,
+    "plant": 139,
+    "harvest": 417,
+    "total": 556,
+    "rate": 2
+  },
+  {
+    "name": "Pitaya",
+    "grow": 290,
+    "plant": 145,
+    "harvest": 435,
+    "total": 580,
+    "rate": 2
+  },
+  {
+    "name": "Café",
+    "grow": 303,
+    "plant": 152,
+    "harvest": 454,
+    "total": 606,
+    "rate": 2
+  },
+  {
+    "name": "Melão Dourado",
+    "grow": 316,
+    "plant": 158,
+    "harvest": 474,
+    "total": 632,
+    "rate": 2
+  },
+  {
+    "name": "Cacau",
+    "grow": 329,
+    "plant": 165,
+    "harvest": 493,
+    "total": 658,
+    "rate": 2
+  },
+  {
+    "name": "Fruta de Cacto",
+    "grow": 342,
+    "plant": 171,
+    "harvest": 513,
+    "total": 684,
+    "rate": 2
+  },
+  {
+    "name": "Uva do Mar",
+    "grow": 355,
+    "plant": 178,
+    "harvest": 532,
+    "total": 710,
+    "rate": 2
+  },
+  {
+    "name": "Ervilha da Neve",
+    "grow": 369,
+    "plant": 185,
+    "harvest": 553,
+    "total": 738,
+    "rate": 2
+  },
+  {
+    "name": "Fruta-dragão",
+    "grow": 383,
+    "plant": 192,
+    "harvest": 574,
+    "total": 766,
+    "rate": 2
+  },
+  {
+    "name": "Tâmara do Deserto",
+    "grow": 396,
+    "plant": 198,
+    "harvest": 594,
+    "total": 792,
+    "rate": 2
+  },
+  {
+    "name": "Melão Solar",
+    "grow": 410,
+    "plant": 205,
+    "harvest": 615,
+    "total": 820,
+    "rate": 2
+  },
+  {
+    "name": "Flor da Lua",
+    "grow": 424,
+    "plant": 212,
+    "harvest": 636,
+    "total": 848,
+    "rate": 2
+  },
+  {
+    "name": "Fruta Coral",
+    "grow": 438,
+    "plant": 219,
+    "harvest": 657,
+    "total": 876,
+    "rate": 2
+  },
+  {
+    "name": "Morango Estelar",
+    "grow": 452,
+    "plant": 226,
+    "harvest": 678,
+    "total": 904,
+    "rate": 2
+  },
+  {
+    "name": "Amora da Savana",
+    "grow": 467,
+    "plant": 234,
+    "harvest": 700,
+    "total": 934,
+    "rate": 2
+  },
+  {
+    "name": "Fruta Estelar",
+    "grow": 481,
+    "plant": 241,
+    "harvest": 721,
+    "total": 962,
+    "rate": 2
+  },
+  {
+    "name": "Amora Celeste",
+    "grow": 496,
+    "plant": 248,
+    "harvest": 744,
+    "total": 992,
+    "rate": 2
+  },
+  {
+    "name": "Melão Pérola",
+    "grow": 511,
+    "plant": 256,
+    "harvest": 766,
+    "total": 1022,
+    "rate": 2
+  },
+  {
+    "name": "Fruta de Brasa",
+    "grow": 525,
+    "plant": 263,
+    "harvest": 787,
+    "total": 1050,
+    "rate": 2
+  },
+  {
+    "name": "Maçã Flamejante",
+    "grow": 540,
+    "plant": 270,
+    "harvest": 810,
+    "total": 1080,
+    "rate": 2
+  },
+  {
+    "name": "Fruta Baobá",
+    "grow": 555,
+    "plant": 278,
+    "harvest": 832,
+    "total": 1110,
+    "rate": 2
+  },
+  {
+    "name": "Cogumelo Feérico",
+    "grow": 570,
+    "plant": 285,
+    "harvest": 855,
+    "total": 1140,
+    "rate": 2
+  },
+  {
+    "name": "Tomate Vulcânico",
+    "grow": 586,
+    "plant": 293,
+    "harvest": 879,
+    "total": 1172,
+    "rate": 2
+  },
+  {
+    "name": "Melancia Lunar",
+    "grow": 601,
+    "plant": 301,
+    "harvest": 901,
+    "total": 1202,
+    "rate": 2
+  },
+  {
+    "name": "Abóbora Cósmica",
+    "grow": 616,
+    "plant": 308,
+    "harvest": 924,
+    "total": 1232,
+    "rate": 2
+  },
+  {
+    "name": "Flor Encantada",
+    "grow": 632,
+    "plant": 316,
+    "harvest": 948,
+    "total": 1264,
+    "rate": 2
+  },
+  {
+    "name": "Melão do Leão",
+    "grow": 648,
+    "plant": 324,
+    "harvest": 972,
+    "total": 1296,
+    "rate": 2
+  },
+  {
+    "name": "Cogumelo Luminoso",
+    "grow": 663,
+    "plant": 332,
+    "harvest": 994,
+    "total": 1326,
+    "rate": 2
+  },
+  {
+    "name": "Amora de Cristal",
+    "grow": 679,
+    "plant": 340,
+    "harvest": 1018,
+    "total": 1358,
+    "rate": 2
+  },
+  {
+    "name": "Abóbora Obsidiana",
+    "grow": 695,
+    "plant": 348,
+    "harvest": 1042,
+    "total": 1390,
+    "rate": 2
+  },
+  {
+    "name": "Amora Congelada",
+    "grow": 711,
+    "plant": 356,
+    "harvest": 1066,
+    "total": 1422,
+    "rate": 2
+  },
+  {
+    "name": "Amora Açucarada",
+    "grow": 727,
+    "plant": 364,
+    "harvest": 1090,
+    "total": 1454,
+    "rate": 2
+  },
+  {
+    "name": "Fruta das Fadas",
+    "grow": 744,
+    "plant": 372,
+    "harvest": 1116,
+    "total": 1488,
+    "rate": 2
+  },
+  {
+    "name": "Melão Geodo",
+    "grow": 760,
+    "plant": 380,
+    "harvest": 1140,
+    "total": 1520,
+    "rate": 2
+  },
+  {
+    "name": "Melão de Gelo",
+    "grow": 776,
+    "plant": 388,
+    "harvest": 1164,
+    "total": 1552,
+    "rate": 2
+  },
+  {
+    "name": "Fruta de Bala",
+    "grow": 793,
+    "plant": 397,
+    "harvest": 1189,
+    "total": 1586,
+    "rate": 2
+  },
+  {
+    "name": "Flor Algodão-doce",
+    "grow": 809,
+    "plant": 405,
+    "harvest": 1213,
+    "total": 1618,
+    "rate": 2
+  },
+  {
+    "name": "Figo da Selva",
+    "grow": 826,
+    "plant": 413,
+    "harvest": 1239,
+    "total": 1652,
+    "rate": 2
+  },
+  {
+    "name": "Pera das Nuvens",
+    "grow": 843,
+    "plant": 422,
+    "harvest": 1264,
+    "total": 1686,
+    "rate": 2
+  },
+  {
+    "name": "Fruta Fantasma",
+    "grow": 860,
+    "plant": 430,
+    "harvest": 1290,
+    "total": 1720,
+    "rate": 2
+  },
+  {
+    "name": "Amora Trepadeira",
+    "grow": 877,
+    "plant": 439,
+    "harvest": 1315,
+    "total": 1754,
+    "rate": 2
+  },
+  {
+    "name": "Uva Aurora",
+    "grow": 894,
+    "plant": 447,
+    "harvest": 1341,
+    "total": 1788,
+    "rate": 2
+  },
+  {
+    "name": "Pera do Pântano",
+    "grow": 911,
+    "plant": 456,
+    "harvest": 1366,
+    "total": 1822,
+    "rate": 2
+  },
+  {
+    "name": "Flor Ancestral",
+    "grow": 928,
+    "plant": 464,
+    "harvest": 1392,
+    "total": 1856,
+    "rate": 2
+  },
+  {
+    "name": "Flor Celeste",
+    "grow": 945,
+    "plant": 473,
+    "harvest": 1417,
+    "total": 1890,
+    "rate": 2
+  },
+  {
+    "name": "Cogumelo Sombrio",
+    "grow": 963,
+    "plant": 482,
+    "harvest": 1444,
+    "total": 1926,
+    "rate": 2
+  },
+  {
+    "name": "Pêssego Nebuloso",
+    "grow": 980,
+    "plant": 490,
+    "harvest": 1470,
+    "total": 1960,
+    "rate": 2
+  },
+  {
+    "name": "Amora Solar",
+    "grow": 998,
+    "plant": 499,
+    "harvest": 1497,
+    "total": 1996,
+    "rate": 2
+  },
+  {
+    "name": "Pera Galáctica",
+    "grow": 1015,
+    "plant": 508,
+    "harvest": 1522,
+    "total": 2030,
+    "rate": 2
+  },
+  {
+    "name": "Melão Prisma",
+    "grow": 1033,
+    "plant": 517,
+    "harvest": 1549,
+    "total": 2066,
+    "rate": 2
+  },
+  {
+    "name": "Uva do Vazio",
+    "grow": 1051,
+    "plant": 526,
+    "harvest": 1576,
+    "total": 2102,
+    "rate": 2
+  },
+  {
+    "name": "Maçã Nova",
+    "grow": 1069,
+    "plant": 535,
+    "harvest": 1603,
+    "total": 2138,
+    "rate": 2
+  },
+  {
+    "name": "Cereja Cometa",
+    "grow": 1087,
+    "plant": 544,
+    "harvest": 1630,
+    "total": 2174,
+    "rate": 2
+  },
+  {
+    "name": "Ameixa Eclipse",
+    "grow": 1105,
+    "plant": 553,
+    "harvest": 1657,
+    "total": 2210,
+    "rate": 2
+  },
+  {
+    "name": "Laranja Nebulosa",
+    "grow": 1123,
+    "plant": 562,
+    "harvest": 1684,
+    "total": 2246,
+    "rate": 2
+  },
+  {
+    "name": "Figo Estelar",
+    "grow": 1141,
+    "plant": 571,
+    "harvest": 1711,
+    "total": 2282,
+    "rate": 2
+  },
+  {
+    "name": "Amora Infinita",
+    "grow": 1159,
+    "plant": 580,
+    "harvest": 1738,
+    "total": 2318,
+    "rate": 2
+  },
+  {
+    "name": "Coco Astral",
+    "grow": 1178,
+    "plant": 589,
+    "harvest": 1767,
+    "total": 2356,
+    "rate": 2
+  },
+  {
+    "name": "Melão Aurora",
+    "grow": 1196,
+    "plant": 598,
+    "harvest": 1794,
+    "total": 2392,
+    "rate": 2
+  },
+  {
+    "name": "Pêssego Estelar",
+    "grow": 1214,
+    "plant": 607,
+    "harvest": 1821,
+    "total": 2428,
+    "rate": 2
+  },
+  {
+    "name": "Amora Cometa",
+    "grow": 1233,
+    "plant": 617,
+    "harvest": 1849,
+    "total": 2466,
+    "rate": 2
+  },
+  {
+    "name": "Cítrico Divino",
+    "grow": 1252,
+    "plant": 626,
+    "harvest": 1878,
+    "total": 2504,
+    "rate": 2
+  },
+  {
+    "name": "Maçã Coroa Solar",
+    "grow": 1270,
+    "plant": 635,
+    "harvest": 1905,
+    "total": 2540,
+    "rate": 2
+  },
+  {
+    "name": "Fruta-dragão Abençoada",
+    "grow": 1289,
+    "plant": 645,
+    "harvest": 1933,
+    "total": 2578,
+    "rate": 2
+  },
+  {
+    "name": "Melancia Titânica",
+    "grow": 1308,
+    "plant": 654,
+    "harvest": 1962,
+    "total": 2616,
+    "rate": 2
+  },
+  {
+    "name": "Romã Real",
+    "grow": 1327,
+    "plant": 664,
+    "harvest": 1990,
+    "total": 2654,
+    "rate": 2
+  },
+  {
+    "name": "Coco da Coroa",
+    "grow": 1346,
+    "plant": 673,
+    "harvest": 2019,
+    "total": 2692,
+    "rate": 2
+  },
+  {
+    "name": "Manga do Vazio",
+    "grow": 1365,
+    "plant": 683,
+    "harvest": 2047,
+    "total": 2730,
+    "rate": 2
+  },
+  {
+    "name": "Fruta Gênesis",
+    "grow": 1384,
+    "plant": 692,
+    "harvest": 2076,
+    "total": 2768,
+    "rate": 2
+  },
+  {
+    "name": "Amora da Eternidade",
+    "grow": 1403,
+    "plant": 702,
+    "harvest": 2104,
+    "total": 2806,
+    "rate": 2
+  },
+  {
+    "name": "Flor Arco-íris",
+    "grow": 1422,
+    "plant": 711,
+    "harvest": 2133,
+    "total": 2844,
+    "rate": 2
+  },
+  {
+    "name": "Cogumelo Mágico",
+    "grow": 1442,
+    "plant": 721,
+    "harvest": 2163,
+    "total": 2884,
+    "rate": 2
+  },
+  {
+    "name": "Maçã Dourada",
+    "grow": 1461,
+    "plant": 731,
+    "harvest": 2191,
+    "total": 2922,
+    "rate": 2
+  },
+  {
+    "name": "Flor de Cristal",
+    "grow": 1480,
+    "plant": 740,
+    "harvest": 2220,
+    "total": 2960,
+    "rate": 2
+  },
+  {
+    "name": "Planta Dragão",
+    "grow": 1500,
+    "plant": 750,
+    "harvest": 2250,
+    "total": 3000,
+    "rate": 2
+  }
+]

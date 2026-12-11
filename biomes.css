@@ -1,0 +1,68 @@
+/* Biome terrain palettes. Panels stay bright to preserve contrast. */
+body.biome-garden { background: linear-gradient(#8fd3ff, #d6f5c9 60%, #a8e08a) !important; }
+body.biome-desert { background: linear-gradient(#f8d58c, #f2bb6a 58%, #cf8b42) !important; }
+body.biome-ocean { background: linear-gradient(#85dff0, #6fc4d0 55%, #277b9c) !important; }
+body.biome-volcano { background: linear-gradient(#46353a, #8c4941 55%, #34272b) !important; }
+body.biome-enchanted { background: linear-gradient(#c4b2e8, #9dcaaf 55%, #3c7556) !important; }
+body.biome-winter { background: linear-gradient(#d9f3ff, #a9d6ed 58%, #719ebc) !important; }
+body.biome-savanna { background: linear-gradient(#f8dfa0, #d5bd72 58%, #9e9a4f) !important; }
+body.biome-crystal { background: linear-gradient(#d7d1ff, #9ea5df 58%, #565c9a) !important; }
+body.biome-candy { background: linear-gradient(#ffd4e9, #f3bde9 58%, #be91d5) !important; }
+
+body.biome-desert header { background: #996025; }
+body.biome-ocean header { background: #176c8b; }
+body.biome-volcano header { background: #63302c; }
+body.biome-enchanted header { background: #365f48; }
+body.biome-winter header { background: #356b91; }
+body.biome-savanna header { background: #796d30; }
+body.biome-crystal header { background: #514d91; }
+body.biome-candy header { background: #97558e; }
+
+body[class*="biome-"] .card { background: #fffefa; color: #29352a; }
+body[class*="biome-"] .card h3 { color: #28583a; }
+body[class*="biome-"] .card p,
+body[class*="biome-"] .card small,
+body[class*="biome-"] .card label,
+body[class*="biome-"] .card span { color: inherit; }
+body[class*="biome-"] header,
+body[class*="biome-"] header * { color: #fff; }
+
+.biome-desert #gameArea { background-color: #b77b38; border-color: #f2d28a; outline-color: #86511e; }
+.biome-desert .tile { background-color: #c58a49; border-color: #86511e; box-shadow: inset 0 2px 4px #ffdc9b66, inset 0 -3px 5px #75431d66; }
+.biome-ocean #gameArea { background-color: #1c718e; border-color: #a4e9ee; outline-color: #15556f; }
+.biome-ocean .tile { background-color: #398fa3; border-color: #1c5e75; box-shadow: inset 0 2px 4px #b5faff55, inset 0 -3px 5px #17495d66; }
+.biome-volcano #gameArea { background-color: #4a2828; border-color: #f18a51; outline-color: #311e25; }
+.biome-volcano .tile { background-color: #70413b; border-color: #42242a; box-shadow: inset 0 2px 4px #ffb06a44, inset 0 -3px 5px #24171988; }
+.biome-enchanted #gameArea { background-color: #31593e; border-color: #a7e9a6; outline-color: #264833; }
+.biome-enchanted .tile { background-color: #547e5b; border-color: #2d593c; box-shadow: inset 0 2px 4px #d5ffc855, inset 0 -3px 5px #1e3a2c66; }
+.biome-winter #gameArea { background-color: #5686a7; border-color: #e4f9ff; outline-color: #3b6d91; }
+.biome-winter .tile { background-color: #91b9d0; border-color: #527d9b; box-shadow: inset 0 2px 4px #fff8, inset 0 -3px 5px #42688355; }
+.biome-savanna #gameArea { background-color: #9f8848; border-color: #f6e0a0; outline-color: #75652d; }
+.biome-savanna .tile { background-color: #b69a55; border-color: #76632b; }
+.biome-crystal #gameArea { background-color: #55558e; border-color: #e0ddff; outline-color: #393b70; }
+.biome-crystal .tile { background-color: #777ab5; border-color: #464779; box-shadow: inset 0 2px 5px #fff7, inset 0 -3px 5px #33355f66; }
+.biome-candy #gameArea { background-color: #aa6da1; border-color: #ffe3f3; outline-color: #804d86; }
+.biome-candy .tile { background-color: #d58fbf; border-color: #975d94; box-shadow: inset 0 2px 4px #fff9, inset 0 -3px 5px #7a467566; }
+
+.biome-desert .tile:not(:has(.plant))::after,
+.biome-savanna .tile:not(:has(.plant))::after { background: #6f4d2855; }
+.biome-ocean .tile:not(:has(.plant))::after { background: #d7ffff66; }
+.biome-winter .tile:not(:has(.plant))::after { background: #fff9; }
+
+body.biome-sky { background: linear-gradient(#8edbff, #b7ddff 56%, #e2eaff) !important; }
+body.biome-jungle { background: linear-gradient(#b5df89, #5e995b 56%, #234d3a) !important; }
+body.biome-marsh { background: linear-gradient(#8cc4b3, #5c8c82 56%, #354f52) !important; }
+body.biome-sky header { background: #347fae; }
+body.biome-jungle header { background: #285b3d; }
+body.biome-marsh header { background: #365c58; }
+.biome-sky #gameArea { background: #6ba8d3; border-color: #e5f8ff; outline-color: #356d98; }
+.biome-sky .tile { background-color: #a7d9f1; border-color: #6b9fc1; box-shadow: inset 0 2px 5px #fff9, inset 0 -3px 5px #4b83a455; }
+.biome-jungle #gameArea { background: #315c3c; border-color: #c3e6a1; outline-color: #1f432e; }
+.biome-jungle .tile { background-color: #638e4d; border-color: #345b37; box-shadow: inset 0 2px 5px #d9ffc455, inset 0 -3px 5px #173f2a77; }
+.biome-marsh #gameArea { background: #3d615a; border-color: #a8d4c8; outline-color: #29463f; }
+.biome-marsh .tile { background-color: #6b9680; border-color: #3b635b; box-shadow: inset 0 2px 5px #d9fff155, inset 0 -3px 5px #294c4777; }
+
+body.biome-moon { background: linear-gradient(#171b46, #333b78 55%, #7560a8) !important; }
+body.biome-moon header { background: #25204c; }
+.biome-moon #gameArea { background: #332c69; border-color: #9d91e8; outline-color: #39316e; }
+.biome-moon .tile { background-color: #57508d; border-color: #34306c; }

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#28583a">
+  <title>Grow a Garden 2D — v15.4</title>
+  <link rel="stylesheet" href="style.css?v=16.5">
+  <link rel="stylesheet" href="menu.css?v=16.5">
+  <link rel="stylesheet" href="biomes.css?v=16.5">
+  <link rel="stylesheet" href="animations.css?v=16.5">
+  <link rel="stylesheet" href="theme-cute.css?v=16.5">
+  <link rel="stylesheet" href="theme-dark.css?v=16.5">
+  <link rel="stylesheet" href="theme-v14.5.css?v=16.5">
+  <link rel="stylesheet" href="layout-v14.5.css?v=16.5">
+</head>
+<body class="w-sun">
+  <header>
+    <h1>🌻 Grow a Garden</h1>
+    <div class="stats">
+      <span class="pill pill-coins" aria-label="Saldo de moedas">💰 <b id="coins">0</b></span>
+      <span class="pill pill-level" aria-label="Nível e experiência">⭐ Nv <b id="lvl">1</b> <span class="xpbar"><i id="xpfill"></i></span> <small id="xptxt"></small></span>
+      <span class="pill pill-weather" id="weather" aria-label="Clima atual">☀️ Sol</span>
+      <span class="pill pill-market hidden" id="marketPill" aria-live="polite"></span>
+      <span class="pill pill-timer" id="nextTimerPill" aria-live="polite" aria-label="Contagem regressiva para o próximo evento">⏳ Próximo evento em 04:00</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="farm-wrap">
+      <div id="fx"></div>
+      <div class="hud hud-enhanced" aria-label="Painel tático da colheita">
+        <div id="comboBox" class="combo hud-chip" title="Colha em sequência para multiplicar ganhos">Combo: 0</div>
+        <div id="hudReadyBadge" class="hud-chip hud-ready" title="Plantas prontas para colher agora">🧺 Prontas: <b>0/9</b></div>
+        <div id="hudBagBadge" class="hud-chip hud-bag" title="Total de frutas colhidas na mochila">🎒 Mochila: <b>0</b></div>
+        <div id="hudSeedBadge" class="hud-chip hud-seed" title="Semente selecionada para plantar">🌱 <b>—</b></div>
+        <div class="fz hud-chip" title="Colha plantas para carregar o Frenesi">🔥 Frenesi <span class="xpbar"><i id="fzfill"></i></span> <small id="fztxt">0/100</small></div>
+      </div>
+      <div id="seedBar" class="seedbar"></div>
+      <div class="farm-viewport" id="farmViewport" aria-label="Área rolável da fazenda"><div id="farm3DStage" class="farm-3d-stage"><div id="farmWorld3D" class="farm-world-3d"><div id="gameArea"></div><div id="serverFarmsLayer" class="server-farms-layer hidden" aria-label="Colheitas de outros jogadores no servidor"></div></div></div></div>
+      <div class="farm-zoom" aria-label="Controles de zoom da fazenda"><span>Zoom</span><button id="farmZoomOut" class="small" type="button" aria-label="Diminuir zoom">−</button><b id="farmZoomLabel">100%</b><button id="farmZoomIn" class="small" type="button" aria-label="Aumentar zoom">+</button><button id="farmZoomFit" class="small" type="button">Ajustar</button><button id="povToggleBtn" class="small" type="button" aria-pressed="false" title="Alternar visão de topo ou diagonal 3D (Tecla P)">📐 Visão: Topo</button><button id="povResetBtn" class="small hidden" type="button" title="Centralizar ângulo 3D">🔄 Resetar 3D</button></div>
+      <button id="randomEvent" class="random-event hidden" type="button"></button>
+      <div id="petBuddy" class="pet-buddy hidden" aria-label="Pets equipados"></div>
+      <div class="actions">
+        <button data-a="harvestAll" class="harvest-all-button">🧺 Pegar tudo</button>
+        <button id="multiActionBtn" type="button" aria-pressed="false" title="Desbloqueie e evolua na Loja (Atalho: tecla M)">🔒 Plantio Múltiplo [M]: Loja</button>
+        <button data-a="sellAll" id="sellAllBtn">🛒 Vender tudo</button>
+        <button data-a="expand" id="expandBtn">🌱 Expandir</button>
+      </div>
+      <p class="hint farm-hint">🎮 Use as setas para escolher o canteiro e ESPAÇO para plantar ou colher. Também é possível clicar diretamente.</p>
+    </section>
+
+    <aside>
+      <details id="mainMenu" class="menu-drawer" data-esc-only="true">
+        <summary id="mainMenuSummary" aria-label="Menu do jogo — pressione ESC para abrir ou fechar">
+          <span class="menu-summary-left">☰ Menu <kbd class="esc-kbd">ESC</kbd></span>
+          <span id="activeTabBadge" class="menu-active-tab">🛍️ Loja</span>
+        </summary>
+        <nav class="tabs" aria-label="Menu do jogo">
+          <div class="menu-group">
+            <span class="menu-group-title">🌱 Fazenda</span>
+            <button type="button" data-a="tab" data-tab="shop" class="on">🛍️ Loja</button>
+            <button type="button" data-a="tab" data-tab="bag">🎒 Mochila</button>
+            <button type="button" data-a="tab" data-tab="market">🌦️ Eventos</button>
+          </div>
+          <div class="menu-group">
+            <span class="menu-group-title">🎯 Objetivos</span>
+            <button type="button" data-a="tab" data-tab="orders">📦 Encomendas</button>
+            <button type="button" data-a="tab" data-tab="missions">🧭 Missões</button>
+          </div>
+          <div class="menu-group">
+            <span class="menu-group-title">📚 Descobertas</span>
+            <button type="button" data-a="tab" data-tab="book">📖 Enciclopédia</button>
+            <button type="button" data-a="tab" data-tab="biomes">🗺️ Biomas</button>
+          </div>
+          <div class="menu-group">
+            <span class="menu-group-title">🚀 Progressão</span>
+            <button type="button" data-a="tab" data-tab="pets">🐾 Pets</button>
+            <button type="button" data-a="tab" data-tab="skills">🌳 Habilidades</button>
+            <button type="button" data-a="tab" data-tab="rebirth">♻️ Rebirth</button>
+            <button type="button" data-a="tab" data-tab="workshop">🛠️ Oficina</button>
+          </div>
+          <div class="menu-group">
+            <span class="menu-group-title">🌐 Comunidade</span>
+            <button type="button" data-a="tab" data-tab="mp">👥 Multiplayer</button>
+            <button type="button" data-a="tab" data-tab="server">🌐 Servidor</button>
+          </div>
+          <div class="menu-group">
+            <span class="menu-group-title">⚙️ Preferências</span>
+            <button type="button" data-a="tab" data-tab="cfg">⚙️ Configurações</button>
+          </div>
+        </nav>
+      </details>
+
+      <div class="card">
+        <div id="tab-shop" class="tab"></div>
+        <div id="tab-bag" class="tab hidden"></div>
+        <div id="tab-orders" class="tab hidden"></div>
+        <div id="tab-market" class="tab hidden"></div>
+        <div id="tab-book" class="tab hidden"></div>
+        <div id="tab-pets" class="tab hidden"></div>
+        <div id="tab-skills" class="tab hidden"></div>
+        <div id="tab-rebirth" class="tab hidden"></div>
+        <div id="tab-biomes" class="tab hidden"></div>
+        <div id="tab-workshop" class="tab hidden"></div>
+        <div id="tab-missions" class="tab hidden"></div>
+
+        <div id="tab-mp" class="tab hidden">
+          <h3>👥 Multiplayer cooperativo</h3>
+          <label for="nameInput">Seu nome (obrigatório para criar ou entrar)</label>
+          <input id="nameInput" type="text" minlength="2" maxlength="14" autocomplete="nickname" placeholder="Digite seu nome" required>
+          <div class="row"><button id="createBtn">🌱 Criar sala</button><button id="joinBtn">🔗 Entrar em sala</button></div>
+          <div id="joinArea" class="hidden row"><input id="codeInput" type="text" maxlength="4" placeholder="CÓDIGO" autocomplete="off"><button id="connectBtn">Conectar</button></div>
+          <div id="roomArea" class="hidden">Código da sala: <b id="roomCode" class="code"></b> <button id="copyBtn" class="small">Copiar</button></div>
+          <div id="status" class="status">Jogando sozinho</div>
+          <button id="leaveBtn" class="small danger hidden">Sair da sala</button>
+          <h3>👨‍🌾 Participantes</h3>
+          <ul id="players" class="players"></ul>
+          <div id="mpExtra"></div>
+          <section id="hostSalesPanel" class="host-sales-panel hidden" aria-live="polite"></section>
+          <div id="chat" class="chat"></div>
+          <div class="row"><input id="chatInput" type="text" maxlength="120" placeholder="Mensagem..."><button id="chatBtn" class="small">Enviar</button></div>
+          <p class="hint">Todos compartilham saldo, sementes, colheitas, melhorias e canteiro. O host mantém a sala aberta.</p>
+        </div>
+
+        <div id="tab-server" class="tab hidden">
+          <h3>🌐 Modo Servidor (Hortas e Lucro Individuais)</h3>
+          <p class="hint">Modo separado do Multiplayer cooperativo: cada jogador tem <b>sua própria colheita e lucro individual</b>. No <b>Modo 3D</b>, observe as colheitas vizinhas com o nick acima e faça <b>aliança</b> para poder mexer na colheita do aliado.</p>
+          <label for="srvNameInput">Seu nick no servidor</label>
+          <input id="srvNameInput" type="text" minlength="2" maxlength="14" autocomplete="nickname" placeholder="Digite seu nick">
+          <div class="row">
+            <button id="srvCreateBtn" type="button" class="primary">🖥️ Criar servidor</button>
+            <button id="srvJoinBtn" type="button">🔗 Entrar em servidor</button>
+          </div>
+          <div id="srvJoinArea" class="hidden row">
+            <input id="srvCodeInput" type="text" maxlength="4" placeholder="CÓDIGO" autocomplete="off">
+            <button id="srvConnectBtn" type="button">Conectar</button>
+          </div>
+          <div id="srvRoomArea" class="hidden">
+            Código do servidor: <b id="srvRoomCode" class="code"></b>
+            <button id="srvCopyBtn" type="button" class="small">Copiar</button>
+          </div>
+          <div id="srvStatus" class="status">Fora de servidor</div>
+          <button id="srvLeaveBtn" type="button" class="small danger hidden">Sair do servidor</button>
+
+          <h3>🧑‍🌾 Jogadores no Servidor e Alianças</h3>
+          <ul id="srvPlayersList" class="players"></ul>
+          <div id="srvAllyRequests"></div>
+
+          <h3>💬 Chat do Servidor</h3>
+          <div id="srvChat" class="chat"></div>
+          <div class="row">
+            <input id="srvChatInput" type="text" maxlength="120" placeholder="Mensagem no servidor...">
+            <button id="srvChatBtn" type="button" class="small">Enviar</button>
+          </div>
+        </div>
+
+        <div id="tab-cfg" class="tab hidden">
+          <h3>⚙️ Configurações</h3>
+          <label><input type="checkbox" id="sfxChk" checked> 🔊 Efeitos sonoros</label><br>
+          <label><input type="checkbox" id="musicChk" checked> 🎵 Música de fundo (em loop)</label>
+          <div class="music-controls">
+            <label for="musicTrackSelect">🎶 Playlist relaxante</label>
+            <select id="musicTrackSelect" aria-label="Selecionar música da playlist">
+              <option value="0">1. Cena Relaxante (Original)</option>
+              <option value="1">2. Manhã na Horta (Acústico Calmo)</option>
+              <option value="2">3. Brisa de Verão (Ambiente Suave)</option>
+              <option value="3">4. Chuva Leve no Jardim (Chill)</option>
+              <option value="4">5. Entardecer Tranquilo (Acordes)</option>
+            </select>
+            <div class="row" style="grid-column:1/-1;margin:2px 0">
+              <button type="button" class="small" id="musicPrevBtn">⏮ Anterior</button>
+              <button type="button" class="small" id="musicNextBtn">⏭ Próxima</button>
+            </div>
+            <label for="musicVol">Volume da música <b id="musicVolLabel">60%</b></label>
+            <input type="range" id="musicVol" min="0" max="100" step="5" value="60">
+            <small>Playlist sem copyright no estilo calmo do jogo.</small>
+          </div>
+          <label><input type="checkbox" id="darkModeChk"> 🌙 Modo escuro</label>
+          <label><input type="checkbox" id="simpleModeChk"> 🪶 Modo simples</label>
+          <section class="spotify-panel">
+            <h3>🎧 Player de Música Integrado</h3>
+            <p class="hint">Digite o <b>nome da música ou artista</b> para buscar áudio direto no jogo, ou cole um link HTTPS (Spotify, Deezer, Apple Music, SoundCloud ou .mp3).</p>
+            <label for="spotifyUrl">Buscar música pelo nome ou colar link</label>
+            <div class="spotify-form"><input id="spotifyUrl" type="text" placeholder="Ex.: lofi chill, Coldplay ou https://open.spotify.com/..." autocomplete="off"><button type="button" class="small primary" id="spotifyLoadBtn">🔍 Buscar / Tocar</button></div>
+            <div class="spotify-actions">
+              <button type="button" class="small" id="streamPrevBtn">⏮ Anterior</button>
+              <button type="button" class="small" id="streamNextBtn">⏭ Próxima</button>
+              <button type="button" class="small danger" id="spotifyClearBtn">Limpar fila</button>
+            </div>
+            <div id="streamSearchResults" class="stream-queue-list" aria-label="Resultados da busca"></div>
+            <div id="streamQueueList" class="stream-queue-list" aria-label="Fila de músicas"></div>
+            <p id="spotifyStatus" class="hint" aria-live="polite">Busque uma música pelo nome ou cole um link para ouvir aqui mesmo.</p>
+            <div id="spotifyPlayer" class="spotify-player"></div>
+            <small class="hint">Reprodução direta dentro do jogo (com trilha relaxante offline integrada), sem abrir YouTube ou páginas externas.</small>
+          </section>
+          <div class="row">
+            <button class="small" id="exportBtn">📤 Exportar progresso</button>
+            <button class="small" id="importBtn">📥 Importar</button>
+            <input type="file" id="importFile" accept=".json" class="hidden">
+          </div>
+          <div id="stats"></div>
+          <button class="small" data-a="tutorial">📖 Reabrir tutorial completo</button>
+          <p class="hint">O salvamento da fazenda fica neste navegador. Você pode exportar uma cópia do progresso antes de atualizar o jogo.</p>
+          <div class="save-actions"><b id="saveStateLabel">💾 Progresso salvo automaticamente</b><button id="newGameBtn" class="small danger" type="button">🌱 Começar novo jogo</button></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="vendorModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="vendorTitle">
+    <div class="modal-panel">
+      <button id="vendorClose" class="modal-close" aria-label="Fechar">✕</button>
+      <div id="vendorBody"></div>
+    </div>
+  </div>
+  <div id="tutorialModal" class="tutorial-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="tutorial-panel">
+      <div class="tutorial-top"><span>🌻 GUIA DO JARDINEIRO (OPCIONAL)</span><button id="tutorialCloseBtn" type="button" aria-label="Fechar guia">✕</button></div>
+      <div class="tutorial-progress"><i id="tutorialProgress"></i></div>
+      <small id="tutorialStepLabel"></small>
+      <h2 id="tutorialTitle">Bem-vindo!</h2>
+      <div id="tutorialBody"></div>
+      <div class="tutorial-actions"><button id="tutorialSkipBtn" class="small" type="button">Fechar guia</button><button id="tutorialNext" class="primary small" type="button">Próxima etapa</button></div>
+    </div>
+  </div>
+  <div id="newSaveConfirm" class="confirm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="newSaveTitle">
+    <div class="confirm-panel"><h2 id="newSaveTitle">🌱 Começar um novo jogo?</h2><p>Tem certeza de que deseja excluir este save? Seu progresso atual será removido deste navegador e uma fazenda nova será criada. Essa ação não pode ser desfeita.</p><div class="confirm-actions"><button id="cancelNewSave" type="button">Cancelar</button><button id="confirmNewSave" type="button" class="danger">Sim, excluir e começar novo jogo</button></div></div>
+  </div>
+  <div id="reveal" class="hidden"></div>
+  <aside id="sellVoteWidget" class="sell-vote-widget hidden" aria-live="polite" aria-label="Votação para vender todas as frutas">
+    <div class="sell-vote-head">
+      <strong>🗳️ Vender todas as frutas?</strong>
+      <span id="sellVoteTimer">20s</span>
+    </div>
+    <small id="sellVoteStatus">0/0 votos a favor</small>
+    <div class="sell-vote-actions">
+      <button type="button" id="sellVoteYes" class="small primary">✅ Sim</button>
+      <button type="button" id="sellVoteNo" class="small danger">❌ Não</button>
+    </div>
+  </aside>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="bgMusic" src="assets/audio/relaxed-scene.mp3" preload="metadata" loop></audio>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>window.Peer||document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
+  <script src="js/config.js?v=16.5"></script>
+  <script src="js/audio.js?v=16.5"></script>
+  <script src="js/core.js?v=16.5"></script>
+  <script src="js/systems.js?v=16.5"></script>
+  <script src="js/room-enhancements.js?v=16.5"></script>
+  <script src="js/server-mode.js?v=16.5"></script>
+  <script src="js/preferences.js?v=16.5"></script>
+</body>
+</html>

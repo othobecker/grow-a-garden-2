@@ -1,0 +1,973 @@
+/* Layout responsivo v14.5: viewport fixo; rolagem apenas dentro de painéis e fazenda. */
+:root{--page-gap:clamp(6px,1vw,14px);--panel-radius:16px;--farm-zoom:1}
+html,body{width:100%;height:100%;height:100dvh;min-width:0;min-height:0;margin:0;overflow:hidden!important;overscroll-behavior:none;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+body{display:flex;flex-direction:column;position:relative;max-height:100dvh}
+header{flex:0 0 auto;min-height:0;max-width:none;width:100%;margin:0;padding:7px clamp(8px,1.5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;z-index:8}
+header h1{color:#111!important;background:#f3f8ef;border:1px solid #cfdfca;border-radius:12px;padding:5px 11px;margin:0;font-size:clamp(1.05rem,2vw,1.65rem);line-height:1.15;white-space:nowrap;text-shadow:none!important;flex:0 0 auto}
+header .stats{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;min-width:0}
+header .pill{font-size:clamp(.68rem,.85vw,.82rem);padding:5px 8px;line-height:1.15;white-space:nowrap}
+main{width:100%;max-width:1600px;flex:1 1 auto;min-height:0;height:0;margin:0 auto;padding:0 var(--page-gap) var(--page-gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,min(37vw,470px));grid-template-rows:minmax(0,1fr);gap:var(--page-gap);overflow:hidden;justify-content:stretch;align-items:stretch}
+.farm-wrap{width:100%;max-width:none;min-width:0;min-height:0;height:100%;flex:none;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;align-items:stretch;gap:5px;padding:7px;border-radius:var(--panel-radius);overflow:hidden;text-align:center}
+.hud{min-height:24px;margin:0;gap:5px;justify-content:space-between;flex-wrap:nowrap;overflow:hidden}
+.combo,.fz{padding:4px 7px;font-size:clamp(.65rem,.8vw,.8rem);white-space:nowrap}
+.seedbar{display:flex;justify-content:flex-start;align-content:flex-start;gap:4px;margin:0;max-height:58px;min-height:0;overflow:auto;padding:1px 2px;scrollbar-width:thin;overscroll-behavior:contain}
+.seed{flex:0 0 auto;min-width:62px;padding:3px 5px;font-size:.67rem;line-height:1.1}
+.seed b{font-size:1.08rem;margin-bottom:1px}
+.seed-pack{font-size:27px!important}
+.quick-goal{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:.7rem;line-height:1.2;padding:3px 8px;border-radius:9px;background:#fff7d8;color:#614913;border:1px solid #f0dc9c}
+.farm-viewport{width:100%;height:100%;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;place-items:start center;padding:2px;touch-action:pan-x pan-y;}
+#gameArea{flex:0 0 auto;display:grid;align-content:start;gap:var(--farm-gap,3px)!important;padding:6px!important;margin:0 auto!important;max-width:none!important;max-height:none!important;box-sizing:border-box;touch-action:pan-x pan-y}
+.tile{min-width:0;min-height:0;aspect-ratio:1/1;touch-action:none;-webkit-user-select:none;user-select:none}
+.tile .plant{font-size:var(--cell-icon-size,32px)!important;line-height:1}
+.tile-time{position:absolute;right:2px;bottom:7px;z-index:2;max-width:90%;padding:0 2px;border-radius:3px;background:#1e2a1dbb;color:#fff;font-size:clamp(7px,.55vw,9px);font-weight:700;line-height:1.15;pointer-events:none;text-shadow:0 1px 1px #000}
+.bar{bottom:2px!important;height:3px!important;left:3px!important;right:3px!important}
+.farm-zoom{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-height:24px;font-size:.68rem;color:var(--text,#243528)}
+.farm-zoom button{min-width:27px;padding:3px 7px!important;line-height:1.1}
+.farm-zoom b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.farm-zoom #farmPanToggle[aria-pressed="true"]{background:#315f42;color:#fff}
+.farm-viewport.pan-mode #gameArea,.farm-viewport.pan-mode .tile{touch-action:pan-x pan-y!important;cursor:grab}
+.actions{display:flex;justify-content:center;align-items:center;gap:5px;margin:0;flex-wrap:wrap}
+.actions button{padding:6px 9px;font-size:clamp(.68rem,.8vw,.8rem);line-height:1.15}
+.farm-hint{display:none!important}
+aside{min-width:0;min-height:0;width:100%;max-width:none;height:100%;flex:none;display:flex;flex-direction:column;overflow:hidden;gap:6px}
+.menu-drawer{flex:0 0 auto;min-height:0;max-height:34%;overflow:hidden;border-radius:12px}
+.menu-drawer>summary{position:sticky;top:0;z-index:3;padding:8px 10px;border-radius:10px;cursor:pointer}
+.menu-drawer[open]{display:flex;flex-direction:column}
+.menu-drawer .tabs{display:block;min-height:0;max-height:calc(34dvh - 38px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:5px;scrollbar-width:thin}
+.menu-group{margin:3px 0 6px;padding:6px;border-radius:10px}
+.menu-group button{margin:2px;padding:6px 8px;font-size:.76rem}
+.card{flex:1 1 auto;min-height:0;height:0;max-height:none;width:100%;overflow:hidden;display:flex;flex-direction:column;padding:9px;border-radius:var(--panel-radius);}
+.card>.tab{width:100%;height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 3px 12px}
+.card>.tab.hidden{display:none!important}
+.card h3{font-size:1rem;margin:5px 0 7px}
+.card h4{font-size:.88rem;margin:9px 0 5px}
+.card .hint{font-size:.72rem;line-height:1.35}
+.item{padding:8px 9px;margin:5px 0;border-radius:11px;border-left-width:3px;gap:8px;align-items:center;box-shadow:0 1px 3px #21351b0c}
+.item>span{min-width:0}
+.item small{line-height:1.35}
+.order-item{align-items:center;gap:7px;padding:9px 10px}
+.order-info{display:block;min-width:0;line-height:1.35}
+.order-buttons{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:5px;min-width:94px}
+.order-buttons button{padding:5px 8px;font-size:.72rem}
+#tab-orders>.hint{padding:7px 9px;border-radius:9px;background:#f2f7ec;margin:5px 0 8px}
+#tab-market .item,#tab-pets .item{box-shadow:none}
+#tab-cfg label{display:inline-flex;gap:6px;align-items:center;margin:4px 0;line-height:1.3}
+#tab-cfg .spotify-panel{margin-top:10px;padding:10px;border-radius:12px;overflow:hidden}
+#tab-cfg .spotify-player iframe{display:block;max-width:100%}
+.host-sales-panel{max-height:420px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.confirm-overlay{position:fixed;inset:0;z-index:100;background:#101a10b8;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.confirm-overlay.hidden{display:none!important}
+.confirm-panel{width:min(100%,440px);padding:22px;border-radius:18px;background:#fff;color:#223126;box-shadow:0 16px 50px #0007;text-align:left}
+.confirm-panel h2{margin:0 0 10px;font-size:1.2rem}
+.confirm-panel p{line-height:1.5;font-size:.9rem}
+.confirm-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+.quick-goal:empty{display:none}
+.mission-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;margin:5px 0;background:var(--mission-bg,#fff);border:1px solid var(--mission-border,#e0eadc);border-radius:10px}
+.mission-row>span{min-width:0;flex:1}
+.mission-row button{flex:0 0 auto}
+.mission-group{margin:6px 0;border:1px solid #d9e7d5;border-radius:11px;background:#f8fbf6;overflow:hidden}
+.mission-group>summary{padding:9px 10px;font-weight:700;cursor:pointer;list-style:none}
+.mission-group>summary::-webkit-details-marker{display:none}
+.mission-group[open]>summary{border-bottom:1px solid #d9e7d5}
+.mission-group .mission-row{margin:6px 7px}
+.tx-client-box{margin:10px 0;padding:10px;border:1px solid #cfe2cc;border-radius:12px;background:#f5faf2}
+.tx-client-box h4{margin:0 0 7px}
+.tx-cart-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #dce8d8;font-size:.78rem}
+.tx-client-total{display:flex;justify-content:space-between;gap:8px;margin:8px 0;font-size:.83rem}
+.tx-client-actions{display:flex;gap:6px;flex-wrap:wrap}
+.tx-client-status{display:block;margin-top:6px;color:#526b55;line-height:1.35}
+.tx-sell-row{display:grid!important;grid-template-columns:auto minmax(0,1fr) 74px;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #dce8d8}
+.tx-sell-row>span{min-width:0;font-size:.8rem}
+.tx-sell-row small{display:block;font-size:.7rem}
+.tx-sell-row input[type=number]{width:74px!important;max-width:74px;padding:5px!important}
+.tx-request-card{margin:7px 0;padding:10px;border:1px solid #cbdcc7;border-radius:12px;background:#f6faf3;color:#203426}
+.tx-request-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tx-request-head time{font-size:.7rem;color:#637564}
+.tx-request-card ul{margin:7px 0;padding-left:20px;font-size:.78rem;line-height:1.5}
+.tx-request-total{font-size:.84rem;margin:7px 0}
+.tx-request-actions{display:flex;gap:5px;flex-wrap:wrap}
+.tx-request-actions button{font-size:.72rem}
+.tx-ignore{background:#68766a}
+.pet-egg-card{align-items:flex-start}
+.pet-egg-info{min-width:0;flex:1}
+.egg-probabilities{margin-top:5px}
+.egg-probabilities>summary{cursor:pointer;font-size:.74rem;color:#2d6a3c;font-weight:700}
+.egg-odds-list{max-height:190px;overflow:auto;margin-top:5px;padding:5px 8px;border-radius:8px;background:#f2f7ef}
+.egg-odds-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:.74rem;border-bottom:1px solid #dce8d8}
+.egg-orelha-row{color:#8a5511;font-weight:700}
+.egg-orelha-guaranteed{color:#8c4b00;font-weight:800}
+.pet-egg-legends{border:2px solid #e0a23b!important;background:linear-gradient(135deg,#fff4d5,#fffdf5)!important}
+@media(max-width:900px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.05fr) minmax(0,.95fr);gap:6px;padding:0 6px 6px}
+  .farm-wrap{order:0;padding:5px;gap:3px}
+  aside{order:1;gap:4px}
+  .menu-drawer{max-height:32%;}
+  .menu-drawer .tabs{max-height:calc(32dvh - 36px)}
+  .card{padding:7px}
+  header{justify-content:center}
+  header h1{font-size:1.1rem}
+  header .stats{justify-content:center}
+}
+@media(max-width:520px){
+  header{padding:5px 5px;gap:4px}
+  header h1{font-size:1rem;padding:4px 8px}
+  header .stats{gap:3px}
+  header .pill{font-size:.63rem;padding:4px 5px}
+  main{grid-template-rows:minmax(0,1.08fr) minmax(0,.92fr);gap:5px;padding:0 5px 5px}
+  .farm-wrap{grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:4px;gap:3px}
+  .hud{gap:3px}
+  .combo,.fz{font-size:.61rem;padding:3px 5px}
+  .seedbar{max-height:48px}
+  .seed{min-width:54px;font-size:.61rem;padding:2px 4px}
+  .quick-goal{font-size:.62rem;padding:2px 6px}
+  .farm-zoom{min-height:20px;gap:4px;font-size:.62rem}
+  .actions{gap:3px}
+  .actions button{font-size:.62rem;padding:5px 6px}
+  .menu-drawer{max-height:30%}
+  .menu-drawer .tabs{max-height:calc(30dvh - 34px)}
+  .menu-group{padding:4px;margin-bottom:4px}
+  .menu-group button{font-size:.68rem;padding:5px 6px}
+  .card .item{padding:6px 7px;font-size:.75rem}
+  .order-item{flex-direction:row;align-items:center}
+  .order-buttons{min-width:82px}
+  .tx-sell-row{grid-template-columns:auto minmax(0,1fr) 66px}
+  .tx-sell-row input[type=number]{max-width:66px!important;width:66px!important}
+}
+@media(max-width:380px){
+  header .pill-timer,header .pill-market{display:none}
+  .actions button{font-size:.58rem;padding:4px 5px}
+  .seed{min-width:48px}
+  .mission-row{padding:6px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  header{padding:3px 7px}
+  header h1{font-size:.9rem;padding:3px 7px}
+  header .pill{padding:3px 5px}
+  main{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);grid-template-rows:minmax(0,1fr);gap:5px}
+  .farm-wrap{grid-template-rows:auto auto minmax(0,1fr) auto;padding:3px}
+  .seedbar{max-height:36px}
+  .quick-goal{display:none}
+  .farm-zoom{min-height:17px}
+  .actions button{padding:4px 6px}
+  aside{gap:3px}
+  .menu-drawer{max-height:30%}
+  .menu-drawer .tabs{max-height:calc(30dvh - 30px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* v14.5.1 — no celular em pé, prioriza a fazenda; menu/painel ficam sobrepostos e rolam internamente. */
+@media(max-width:520px){
+  header{flex-wrap:nowrap;justify-content:space-between;align-items:center;overflow:hidden}
+  header h1{font-size:.86rem;line-height:1.1;padding:4px 6px}
+  header .stats{flex:1 1 auto;min-width:0;flex-wrap:nowrap;justify-content:flex-end;overflow:hidden;gap:3px}
+  header .pill{font-size:.61rem;padding:4px 5px}
+  header .pill-timer,header .pill-market{display:none!important}
+}
+@media(max-width:900px) and (orientation:portrait){
+  main{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;padding:0 5px 5px}
+  .farm-wrap{grid-column:1;grid-row:1;width:100%;height:100%;min-height:0;padding:5px;gap:4px}
+  aside{position:absolute;top:6px;right:6px;bottom:6px;left:auto;width:min(92vw,390px);max-width:calc(100% - 12px);height:auto;z-index:35;pointer-events:none;gap:6px}
+  .menu-drawer{width:100%;max-height:none;min-height:0;flex:0 0 auto;pointer-events:auto;margin:0;background:transparent;border:0;box-shadow:none}
+  .menu-drawer>summary{min-height:38px;padding:7px 10px}
+  .menu-drawer .tabs{max-height:30dvh;overflow-y:auto;overscroll-behavior:contain}
+  aside>.card{display:none!important}
+  aside:has(.menu-drawer[open]){pointer-events:auto;padding:6px;background:var(--panel-bg,#f7fbf4);border:1px solid var(--panel-border,#cbdcc6);border-radius:15px;box-shadow:0 12px 36px #10251655}
+  aside:has(.menu-drawer[open]) .menu-drawer{max-height:48%;overflow:hidden;background:transparent}
+  aside:has(.menu-drawer[open]) .menu-drawer .tabs{max-height:calc(30dvh - 40px);}
+  aside:has(.menu-drawer[open])>.card{display:flex!important;flex:1 1 auto;min-height:0;height:0;padding:7px;border-radius:11px;overflow:hidden}
+  aside:has(.menu-drawer[open])>.card>.tab{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:380px){
+  header h1{font-size:.79rem;padding:3px 5px}
+  header .pill-weather{display:none!important}
+  header .pill-coins,header .pill-level{font-size:.59rem;padding:3px 4px}
+  header .xpbar{width:35px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  header{flex-wrap:nowrap;gap:4px}
+  header .stats{flex-wrap:nowrap;gap:3px}
+  header .pill-timer,header .pill-market{display:none!important}
+  .seedbar{max-height:29px}
+  .farm-zoom{min-height:16px}
+}
+
+/* Ícones da coleção: cartões individuais por fruta, sem filtros pesados. */
+.crop-icon{display:inline-block;object-fit:contain;vertical-align:middle;border-radius:20%;filter:drop-shadow(0 1px 1px #20382020)}
+.seed-pack{display:inline-flex;align-items:flex-end;justify-content:center;position:relative;width:.94em;height:1.18em;vertical-align:middle;border:1.5px solid var(--pk);border-radius:.18em .18em .28em .28em;background:linear-gradient(180deg,var(--pk) 0 21%,#fffdf2 21% 100%);box-shadow:inset 0 -2px 0 #0000000a,0 1px 2px #19331a18;padding-bottom:.04em;overflow:hidden}
+.seed-pack::before{content:"";position:absolute;top:.09em;left:14%;right:14%;border-top:1.5px dashed #ffffffd9}
+.seed-pack::after{content:"";position:absolute;bottom:.07em;left:17%;right:17%;height:.12em;border-radius:50%;background:var(--pk);opacity:.2}
+.seed-pack>span{position:relative;z-index:1;font-size:.62em;line-height:1.35;filter:drop-shadow(0 1px 1px #0002)}
+
+/* Sementes personalizadas */
+.custom-seed-pack::before,.custom-seed-pack::after{display:none!important}
+.custom-seed-pack{border:2px solid var(--pk,#6b8e6b)!important;border-radius:10px!important;display:inline-flex!important;align-items:center;justify-content:center;line-height:1;flex:0 0 auto;box-shadow:0 2px 5px #0002}
+
+/* Garante que o canteiro sempre ocupe toda a área principal disponível */
+.farm-wrap{display:flex!important;flex-direction:column!important;justify-content:space-between}
+.farm-viewport{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:220px!important}
+
+/* Modo Simples: cinza médio fosco (menos brilhante) e zero animações */
+body.simple-mode,
+body.simple-mode *,
+body.simple-mode *::before,
+body.simple-mode *::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+  backdrop-filter:none!important;
+  text-shadow:none!important;
+}
+body.simple-mode{background:#b8bac0!important;color:#18181b!important}
+body.simple-mode header{background:#a6a8af!important;color:#18181b!important;border-bottom:1px solid #8c8e96!important;box-shadow:none!important}
+body.simple-mode header h1,body.simple-mode[class] header h1{background:#c5c7cd!important;color:#18181b!important;-webkit-text-fill-color:#18181b!important;border:1px solid #8c8e96!important;border-radius:5px!important;font-size:1.02rem!important;padding:3px 8px!important}
+body.simple-mode .pill{background:#c5c7cd!important;color:#18181b!important;border:1px solid #8c8e96!important;border-radius:5px!important;box-shadow:none!important}
+body.simple-mode .xpbar{background:#9a9ca4!important;border:none!important}
+body.simple-mode .xpbar i{background:#3f3f46!important;box-shadow:none!important}
+body.simple-mode main{grid-template-columns:minmax(0,1fr)!important}
+body.simple-mode #fx,
+body.simple-mode .tile-particle,
+body.simple-mode .hud,
+body.simple-mode .pill-timer,
+body.simple-mode .pill-market,
+body.simple-mode .quick-goal,
+body.simple-mode .pet-buddy,
+body.simple-mode .farm-hint,
+body.simple-mode .random-event,
+body.simple-mode .tile .bar,
+body.simple-mode .tile .tile-time,
+body.simple-mode .tile .mk,
+body.simple-mode .tile .sy,
+body.simple-mode .tile .owner,
+body.simple-mode .menu-group-title,
+body.simple-mode .card .hint,
+body.simple-mode #tab-shop .buy-quantity:not(:first-child):not(:last-child){display:none!important}
+body.simple-mode .farm-wrap{background:transparent!important;border:none!important;box-shadow:none!important}
+body.simple-mode #gameArea{background:#94969e!important;background-image:none!important;border:1px solid #757780!important;outline:none!important;box-shadow:none!important;border-radius:5px!important}
+body.simple-mode .tile{background:#adb0b7!important;background-image:none!important;border:1px solid #8d9098!important;box-shadow:none!important;border-radius:3px!important;position:relative}
+body.simple-mode .tile.ready{background:#9598a1!important;border-color:#3f3f46!important}
+body.simple-mode .tile.keyboard-selected{outline:2px solid #18181b!important;outline-offset:-3px;box-shadow:none!important}
+body.simple-mode .tile .plant{
+  font-size:0!important;
+  color:transparent!important;
+  width:100%!important;
+  height:100%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  transform:none!important;
+  filter:none!important;
+}
+body.simple-mode .tile .plant *{display:none!important}
+body.simple-mode .tile .plant::after{
+  content:"";
+  display:block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#787a82;
+}
+body.simple-mode .tile.s2 .plant::after{width:13px;height:13px;background:#52525b}
+body.simple-mode .tile.s3 .plant::after,
+body.simple-mode .tile.ready .plant::after{width:18px;height:18px;background:#27272a;box-shadow:none}
+body.simple-mode aside{
+  position:fixed!important;
+  top:52px;
+  right:0;
+  bottom:8px;
+  width:min(410px,92vw);
+  max-width:410px!important;
+  z-index:45;
+  padding:8px 8px 8px 22px;
+  background:transparent;
+  transform:translateX(calc(100% - 14px));
+}
+body.simple-mode aside::before{
+  content:"⋮";
+  position:absolute;
+  left:2px;
+  top:50%;
+  transform:translateY(-50%);
+  width:12px;
+  height:54px;
+  border-radius:5px 0 0 5px;
+  background:#7c7e87;
+  color:#18181b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+}
+body.simple-mode aside:hover,
+body.simple-mode aside:focus-within,
+body.simple-mode aside.edge-open{transform:translateX(0)}
+body.simple-mode .card,
+body.simple-mode .menu-drawer{background:#c5c7cd!important;border:1px solid #8c8e96!important;box-shadow:none!important;border-radius:7px!important}
+body.simple-mode .menu-drawer>summary{background:#a6a8af!important;color:#18181b!important;border-radius:5px!important}
+body.simple-mode .card .item,
+body.simple-mode .item{background:#b8bac0!important;color:#18181b!important;border:1px solid #8f9199!important;border-left:3px solid #52525b!important;box-shadow:none!important;border-radius:5px!important}
+body.simple-mode button,
+body.simple-mode .seed,
+body.simple-mode .farm-zoom{background:#b2b4bb!important;color:#18181b!important;border:1px solid #84868e!important;box-shadow:none!important;border-radius:5px!important}
+body.simple-mode button.primary,
+body.simple-mode .quick-nav-bar button.on,
+body.simple-mode .menu-group button.on,
+body.simple-mode .seed.sel{background:#3f3f46!important;color:#e4e4e7!important;border-color:#27272a!important}
+body.simple-mode .actions button#sellAllBtn{background:#484850!important;color:#e4e4e7!important;border-color:#27272a!important}
+body.simple-mode .crop-icon,
+body.simple-mode .seed-pack,
+body.simple-mode .custom-seed-pack{filter:grayscale(1)!important;box-shadow:none!important}
+body.simple-mode #tab-shop .item .btns{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+/* Perspectiva diagonal 3D interativa + Frutas e Plantas em 3D + Hortas Distantes + HUD Aprimorado */
+.farm-3d-stage{
+  width:max-content;
+  min-width:100%;
+  min-height:100%;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:visible;
+}
+.farm-world-3d{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform-style:preserve-3d;
+}
+/* O palco sem scroll (.farm-3d-stage) segura a perspectiva 3D para que overflow:auto do viewport NUNCA achate o 3D */
+.farm-viewport.pov-diagonal{
+  overflow:auto;
+  cursor:grab;
+  --pov-rx:52deg;
+  --pov-rz:-34deg;
+}
+.farm-viewport.pov-diagonal.pov-dragging{cursor:grabbing;user-select:none}
+.farm-viewport.pov-diagonal .farm-3d-stage{
+  perspective:1050px;
+  perspective-origin:50% 48%;
+  transform-style:preserve-3d;
+  padding:96px 130px;
+}
+.farm-viewport.pov-diagonal .farm-world-3d{
+  gap:150px;
+  transform:rotateX(var(--pov-rx)) rotateZ(var(--pov-rz)) scale(.86)!important;
+  transform-style:preserve-3d!important;
+}
+.farm-viewport.pov-diagonal #gameArea{
+  transform:none!important;
+  transform-style:preserve-3d!important;
+  flex:0 0 auto;
+  overflow:visible!important;
+  box-shadow:0 16px 0 #3d2510,0 28px 36px #0006!important;
+  transition:box-shadow .2s ease!important;
+}
+/* overflow:visible + filter:none garante que o navegador renderize profundidade Z real sem achatar */
+.farm-viewport.pov-diagonal .tile,
+.farm-viewport.pov-diagonal .srv-tile{
+  overflow:visible!important;
+  transform-style:preserve-3d!important;
+  box-shadow:0 5px 0 #2d1b0c!important;
+}
+.farm-viewport.pov-diagonal .tile .plant,
+.farm-viewport.pov-diagonal .srv-tile .plant,
+.farm-viewport.pov-diagonal .m3d-scene,
+.farm-viewport.pov-diagonal .m3d-scene *{
+  filter:none!important;
+  transform-style:preserve-3d!important;
+}
+.farm-viewport.pov-diagonal .tile .plant.plant-is-3d,
+.farm-viewport.pov-diagonal .srv-tile .plant.plant-is-3d{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform:none!important;
+  pointer-events:none;
+}
+.m3d-scene{position:relative;width:82%;height:82%;transform-style:preserve-3d}
+.m3d-soil{
+  position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#6d4c41,#3e2723);
+  transform:translateZ(4px);box-shadow:0 2px 5px #0007;
+}
+/* Semente 3D germinando no canteiro (Estágio 1) */
+.m3d-seed-pod{
+  position:absolute;left:26%;top:26%;width:48%;height:48%;
+  border-radius:50% 50% 42% 42%;
+  background:radial-gradient(circle at 30% 30%,var(--m3d-light),var(--m3d-fruit));
+  border:1px solid #0004;
+}
+.m3d-pod-a{transform:translateZ(12px) rotateX(76deg)}
+.m3d-pod-b{transform:translateZ(12px) rotateX(76deg) rotateY(90deg)}
+.m3d-sprout-leaf{
+  position:absolute;left:36%;top:18%;width:28%;height:40%;
+  border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#81c784,#2e7d32);
+}
+.m3d-sl-1{transform:translateZ(20px) rotateX(68deg) rotateZ(-28deg)}
+.m3d-sl-2{transform:translateZ(20px) rotateX(68deg) rotateZ(152deg)}
+
+/* Caule/Tronco 3D em planos cruzados */
+.m3d-stem{
+  position:absolute;left:42%;top:16%;width:16%;height:68%;border-radius:6px;
+  background:linear-gradient(90deg,#2b1d16,var(--m3d-stem),#8d6e63);
+}
+.m3d-stage-2 .m3d-stem-x{transform:translateZ(13px) rotateX(90deg) scaleY(.7)}
+.m3d-stage-2 .m3d-stem-y{transform:translateZ(13px) rotateX(90deg) rotateY(90deg) scaleY(.7)}
+.m3d-stage-3 .m3d-stem-x{transform:translateZ(17px) rotateX(90deg) scaleY(.82)}
+.m3d-stage-3 .m3d-stem-y{transform:translateZ(17px) rotateX(90deg) rotateY(90deg) scaleY(.82)}
+
+/* Copa / Folhagem 3D compacta na base para destacar a fruta acima */
+.m3d-crown{
+  position:absolute;left:21%;top:21%;width:58%;height:58%;border-radius:46%;
+  background:radial-gradient(circle at 35% 30%,#81c784,var(--m3d-leaf));
+  box-shadow:inset 0 -4px 8px #0004;
+}
+.m3d-stage-2 .m3d-crown-x{transform:translateZ(18px) rotateX(74deg) scale(.72)}
+.m3d-stage-2 .m3d-crown-y{transform:translateZ(18px) rotateX(74deg) rotateY(90deg) scale(.72)}
+.m3d-stage-3 .m3d-crown-x{transform:translateZ(23px) rotateX(74deg) scale(.9)}
+.m3d-stage-3 .m3d-crown-y{transform:translateZ(23px) rotateX(74deg) rotateY(90deg) scale(.9)}
+.m3d-crown-cap{
+  position:absolute;inset:22%;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#a5d6a7,var(--m3d-leaf));
+  transform:translateZ(27px);
+}
+.m3d-stage-2 .m3d-crown-cap{transform:translateZ(21px) scale(.72)}
+
+/* Fruta 3D única elevada acima da copa, sempre visível e voltada para a câmera */
+.m3d-fruit-cluster{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.m3d-fruit-3d{position:absolute;transform-style:preserve-3d}
+.m3d-f-main{left:15%;top:15%;width:70%;height:70%;transform:translateZ(46px)}
+.m3d-f-shadow{
+  position:absolute;inset:24%;border-radius:50%;
+  background:#0006;transform:translateZ(-18px);
+}
+.m3d-f-billboard{
+  position:absolute;
+  left:50%;top:50%;
+  width:clamp(24px,calc(var(--cell-icon-size,28px) * 1.25),64px);
+  height:clamp(24px,calc(var(--cell-icon-size,28px) * 1.25),64px);
+  transform:translate(-50%,-50%) translateZ(10px) rotateZ(calc(-1 * var(--pov-rz,-34deg))) rotateX(calc(-1 * var(--pov-rx,52deg)));
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:radial-gradient(circle,#ffffffeb 0%,#ffffff80 58%,transparent 78%);
+  backface-visibility:visible;
+  pointer-events:none;
+}
+.m3d-f-emblem{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(20px,calc(var(--cell-icon-size,28px) * 1.12),56px);
+  line-height:1;
+}
+
+/* Ícones de sementes e frutas permanecem em 2D mesmo com a colheita em 3D */
+
+/* HUD Aprimorado em linha única compacta (preserva 100% da altura da horta para o zoom inicial) */
+header{
+  background:linear-gradient(135deg,#1e4429,#2c5f3b 55%,#214b2e)!important;
+  border-bottom:1px solid #ffffff2b;
+  box-shadow:0 4px 16px #0c231338!important;
+}
+header .stats{gap:6px!important}
+header .pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(180deg,#ffffff30,#ffffff18)!important;
+  border:1px solid #ffffff36;
+  border-radius:999px;
+  padding:5px 11px!important;
+  font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 #ffffff38,0 2px 6px #0000001f;
+  backdrop-filter:blur(4px);
+}
+header .pill-coins{
+  background:linear-gradient(180deg,#ffe0823d,#ffb30026)!important;
+  border-color:#ffd54f73;
+  color:#fff8e1;
+  font-weight:700;
+}
+header .pill-coins b{color:#ffe082;font-size:.95em}
+header .pill-level .xpbar{
+  width:78px;height:9px;border-radius:999px;
+  background:#00000052;border:1px solid #ffffff2b;
+}
+header .pill-level .xpbar i{
+  background:linear-gradient(90deg,#69f0ae,#00e676);
+  box-shadow:0 0 8px #69f0ae99;
+}
+/* Borda da plantação menos arredondada */
+.farm-wrap{border-radius:8px!important}
+#gameArea{border-radius:5px!important}
+.tile{border-radius:3px!important}
+
+/* Barra superior da plantação: moderna, limpa e simples */
+.hud.hud-enhanced{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  gap:6px;
+  min-height:34px;
+  padding:5px 8px;
+  border-radius:7px;
+  background:#ffffffeb;
+  border:1px solid #d4d8d4;
+  box-shadow:0 1px 2px #0000000a;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.hud.hud-enhanced::-webkit-scrollbar{display:none}
+.hud-chip{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px!important;
+  border-radius:5px!important;
+  background:#f6f7f6;
+  border:1px solid #dfe3df;
+  color:#1f2421;
+  font-size:clamp(.70rem,.80vw,.78rem)!important;
+  line-height:1.2;
+  font-weight:600;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  box-shadow:none;
+}
+.hud-chip b{font-weight:700;color:#111513}
+.hud-chip.combo.hot{
+  background:#fef3c7!important;
+  border-color:#f59e0b!important;
+  color:#78350f!important;
+}
+.hud-chip.hud-ready.has-ready{
+  background:#ecfdf5;
+  border-color:#6ee7b7;
+  color:#065f46;
+}
+.hud-chip.hud-seed.has-seed{
+  background:#f4f7f2;
+  border-color:#b7c9b3;
+  color:#243528;
+}
+.hud-chip.fz .xpbar{
+  width:64px;
+  height:6px;
+  border-radius:3px;
+  background:#e4e7e4;
+  border:none;
+  overflow:hidden;
+}
+.hud-chip.fz #fzfill{
+  background:linear-gradient(90deg,#f97316,#ef4444);
+  border-radius:3px;
+}
+body.frenzy .hud-chip.fz{
+  background:#fff7ed;
+  border-color:#fb923c;
+  color:#9a3412;
+}
+
+/* Votação compacta no canto da tela */
+.sell-vote-widget{position:fixed;right:12px;bottom:12px;z-index:48;width:232px;padding:9px 11px;border-radius:14px;background:#ffffffee;border:1px solid #c5dcc4;box-shadow:0 8px 24px #0f241433;font-size:.76rem;backdrop-filter:blur(4px)}
+.sell-vote-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.sell-vote-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.sell-vote-actions button{min-height:28px;padding:4px 6px;font-size:.73rem}
+body.dark-mode .sell-vote-widget{background:#1b1b1ff0!important;border-color:#3f3f46!important;color:#f0f0f3!important}
+
+/* Ícone de aliado na lista do Servidor */
+.srv-player-ident{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.srv-ally-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;font-size:.85rem;
+  background:#e8eee9;border:1px solid #c4d1c6;
+}
+.srv-ally-icon.is-ally{
+  background:linear-gradient(135deg,#2e7d32,#43a047);
+  color:#fff;border-color:#1b5e20;
+  box-shadow:0 2px 6px #2e7d3255;
+}
+.ally-badge-pill{
+  padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:700;
+  background:#e8f5e9;color:#1b5e20;border:1px solid #81c784;
+}
+
+/* Hortas vizinhas/aliadas distantes no Mapa 3D com nick flutuando logo acima */
+.server-farms-layer{
+  display:flex;
+  align-items:center;
+  gap:130px;
+  margin-left:70px;
+  transform-style:preserve-3d;
+  pointer-events:auto;
+}
+.srv-neighbor-plot{
+  position:relative;
+  flex:0 0 auto;
+  padding:10px;
+  border-radius:14px;
+  background:#5b3a1d;
+  border:3px solid var(--owner-color,#8d6e63);
+  transform-style:preserve-3d;
+  box-shadow:0 14px 0 #3d2510,0 24px 32px #0006;
+}
+.srv-neighbor-plot.is-readonly{cursor:not-allowed}
+.srv-neighbor-plot.is-allied{
+  cursor:pointer;
+  border-color:#2e7d32;
+  box-shadow:0 0 0 3px #66bb6a,0 14px 0 #264d29,0 26px 36px #0007;
+}
+.srv-farm-nick{
+  position:absolute;
+  top:-38px;
+  left:50%;
+  transform:translateX(-50%) translateZ(48px) rotateZ(calc(-1 * var(--pov-rz,-34deg))) rotateX(calc(-0.82 * var(--pov-rx,52deg)));
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#141815f2;
+  color:#ffffff;
+  border:2px solid #fff;
+  border-radius:999px;
+  padding:4px 12px;
+  font-size:.78rem;
+  white-space:nowrap;
+  box-shadow:0 6px 16px #0008;
+  pointer-events:none;
+  z-index:20;
+}
+.srv-farm-nick.nick-allied{
+  background:linear-gradient(135deg,#1b4332,#2d6a4f);
+  border-color:#95d5b2;
+}
+.srv-farm-nick small{opacity:.88;margin-left:2px}
+.srv-farm-grid{
+  display:grid;
+  gap:4px;
+  width:196px;
+  height:196px;
+  transform-style:preserve-3d;
+}
+.srv-tile{
+  background:#795536;
+  border-radius:5px;
+  position:relative;
+  transform-style:preserve-3d;
+}
+.srv-tile .plant.plant-is-3d{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  transform:none!important;transform-style:preserve-3d;pointer-events:none;
+}
+.srv-tile.ready{box-shadow:inset 0 0 0 2px #a5d6a7}
+
+
+/* === HUD & Botões Atualizados + Menu exclusivo via ESC === */
+.menu-drawer[data-esc-only="true"] > summary{
+  pointer-events:none;
+  cursor:default;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 13px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#1e4429,#2f6b43);
+  border:1px solid #ffffff26;
+  color:#fff;
+  font-weight:750;
+  font-size:.82rem;
+  box-shadow:0 4px 12px #102a1729;
+}
+.menu-drawer[data-esc-only="true"] > summary::after{
+  display:none!important;
+}
+.menu-summary-left{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.esc-kbd{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px 7px;
+  border-radius:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  color:#173922;
+  background:linear-gradient(180deg,#ffffff,#e4efe6);
+  border:1px solid #b8d3be;
+  box-shadow:0 1px 0 #0000002e;
+}
+.menu-active-tab{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:700;
+  background:#ffffff24;
+  border:1px solid #ffffff30;
+  color:#f4fbf5;
+}
+.menu-drawer[data-esc-only="true"][open] .tabs{
+  animation:menuEscDrop .16s ease-out;
+}
+@keyframes menuEscDrop{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Barra de Zoom e Ações refinadas */
+.farm-zoom{
+  padding:4px 8px;
+  border-radius:11px;
+  background:rgba(255,255,255,.78);
+  border:1px solid #cbe0cc;
+  box-shadow:0 2px 6px #15351e0f;
+}
+.farm-zoom button,
+.actions button{
+  border-radius:10px;
+  font-weight:700;
+  letter-spacing:.01em;
+  border:1px solid #1e6b3a33;
+  box-shadow:0 2px 5px #13311c1a;
+  transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.farm-zoom button:hover:not(:disabled),
+.actions button:hover:not(:disabled){
+  transform:translateY(-1px);
+  box-shadow:0 4px 10px #13311c26;
+}
+.farm-zoom button:active:not(:disabled),
+.actions button:active:not(:disabled){
+  transform:translateY(0);
+}
+.actions{
+  padding:4px 2px 1px;
+  gap:6px;
+}
+.actions button.harvest-all-button{
+  background:linear-gradient(135deg,#2e8b47,#216e37)!important;
+  color:#ffffff!important;
+  border:1px solid #185429!important;
+  text-shadow:none!important;
+}
+.actions button.harvest-all-button:hover:not(:disabled){
+  background:linear-gradient(135deg,#26773c,#1b5c2d)!important;
+  color:#ffffff!important;
+}
+body.dark-mode .actions button.harvest-all-button{
+  background:#2b2b34!important;
+  color:#ffffff!important;
+  border:1px solid #787886!important;
+}
+body.simple-mode .actions button.harvest-all-button{
+  background:#3f3f46!important;
+  color:#ffffff!important;
+  border:1px solid #27272a!important;
+}
+.actions button#multiActionBtn.primary,
+.farm-zoom button#povToggleBtn.primary{
+  background:linear-gradient(135deg,#2b6cb0,#1e4e8c);
+  border-color:#90cdf466;
+}
+body.dark-mode .farm-zoom{
+  background:#1c1d22eb!important;
+  border-color:#343640!important;
+  color:#e8efe9!important;
+}
+body.dark-mode .menu-drawer[data-esc-only="true"] > summary{
+  background:linear-gradient(135deg,#1d2029,#292d38)!important;
+  border-color:#3e4252!important;
+}
+body.dark-mode .esc-kbd{
+  background:#2f3340;
+  color:#f4f4f6;
+  border-color:#52586b;
+}
+
+
+/* Garante que a grade da colheita nunca fique minúscula em nenhuma resolução */
+#farmViewport #gameArea{
+  flex:0 0 auto!important;
+  max-width:none!important;
+  max-height:none!important;
+}
+
+/* Botão Vender tudo com contraste alto e legível */
+.actions button#sellAllBtn{
+  background:linear-gradient(135deg,#c85a17,#9c3d0c)!important;
+  color:#ffffff!important;
+  border:1px solid #6b2806!important;
+  text-shadow:none!important;
+}
+.actions button#sellAllBtn:hover:not(:disabled){
+  background:linear-gradient(135deg,#b34d10,#873308)!important;
+}
+.actions button#sellAllBtn:disabled{
+  background:#6b645c!important;
+  color:#f5f5f4!important;
+  border-color:#57534e!important;
+  opacity:1!important;
+}
+
+/* Suporte Mobile dedicado: botões sem colisão, toques confortáveis e navegação fluida */
+@media(max-width:900px) and (orientation:portrait){
+  aside{
+    top:6px!important;
+    right:6px!important;
+    left:6px!important;
+    bottom:6px!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+  aside:not(:has(.menu-drawer[open])) .menu-drawer{
+    width:fit-content;
+    max-width:68vw;
+    margin-left:auto;
+  }
+  aside:not(:has(.menu-drawer[open])) .menu-drawer>summary{
+    min-height:36px;
+    padding:6px 10px;
+    font-size:.78rem;
+    gap:6px;
+    box-shadow:0 4px 14px #00000038;
+  }
+  aside:not(:has(.menu-drawer[open])) .esc-kbd{
+    display:none!important;
+  }
+}
+
+@media(max-width:640px){
+  .hud.hud-enhanced{
+    padding:4px 5px;
+    gap:4px;
+    min-height:30px;
+    justify-content:flex-start;
+  }
+  .hud-chip{
+    padding:3px 7px!important;
+    font-size:.67rem!important;
+    gap:4px;
+  }
+  .hud-chip.fz .xpbar{width:42px}
+  .seedbar{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    min-height:54px!important;
+    max-height:62px!important;
+    gap:5px!important;
+    padding:2px!important;
+    scrollbar-width:none;
+  }
+  .seedbar::-webkit-scrollbar{display:none}
+  .seed{
+    min-width:62px!important;
+    padding:4px 6px!important;
+    font-size:.64rem!important;
+  }
+  .farm-zoom{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    overflow-x:auto!important;
+    gap:5px!important;
+    padding:4px 6px!important;
+    min-height:34px!important;
+    scrollbar-width:none;
+  }
+  .farm-zoom::-webkit-scrollbar{display:none}
+  .farm-zoom span,
+  .farm-zoom b,
+  .farm-zoom button{
+    flex:0 0 auto!important;
+  }
+  .farm-zoom button{
+    min-height:28px!important;
+    padding:4px 8px!important;
+    font-size:.70rem!important;
+    white-space:nowrap!important;
+  }
+  .actions{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;
+    width:100%!important;
+    padding:3px 0 0!important;
+  }
+  .actions button{
+    width:100%!important;
+    min-width:0!important;
+    min-height:36px!important;
+    padding:6px 6px!important;
+    font-size:.72rem!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  .menu-group{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:5px!important;
+  }
+  .menu-group button{
+    min-height:36px!important;
+    font-size:.73rem!important;
+    padding:6px 6px!important;
+  }
+  .card .item{
+    flex-wrap:wrap!important;
+    gap:6px!important;
+  }
+  .order-item{
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  .order-buttons{
+    width:100%!important;
+    justify-content:stretch!important;
+  }
+  .order-buttons button{
+    flex:1 1 auto!important;
+    min-height:34px!important;
+  }
+  .music-controls .row,
+  .spotify-actions,
+  #tab-cfg .row{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:6px!important;
+  }
+  .music-controls .row button,
+  .spotify-actions button,
+  #tab-cfg .row button{
+    flex:1 1 auto!important;
+    min-height:34px!important;
+  }
+}
+
+/* Destaque visual da área de Plantio Múltiplo ao passar o cursor */
+.tile.multi-preview{
+  outline:2px dashed #fde047!important;
+  outline-offset:-3px;
+  box-shadow:inset 0 0 0 2px #facc1544!important;
+}
+body.dark-mode .tile.multi-preview{
+  outline:2px dashed #a1a1aa!important;
+  box-shadow:inset 0 0 0 2px #71717a44!important;
+}
+body.simple-mode .tile.multi-preview{
+  outline:2px dashed #18181b!important;
+  box-shadow:none!important;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "grow-a-garden-2d",
+  "version": "14.5.0",
+  "private": true,
+  "description": "Grow a Garden 2D v14.5 — layout fixo, progressão de XP e fazenda cooperativa otimizada.",
+  "scripts": {
+    "test": "node tests/verify-project.js && node tests/runtime-smoke.js",
+    "test:structure": "node tests/verify-project.js",
+    "test:runtime": "node tests/runtime-smoke.js"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.6"
+  }
+}
